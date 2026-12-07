@@ -505,6 +505,31 @@ window.S1971_LABS = [
     id: "reactivity", title: "Reactivity Series & Displacement", subject: "Chemistry", icon: "🧪", color: "linear-gradient(135deg,#78909c,#d35400)", grades: ["10", "11", "12"],
     path: "labs/reactivity/index.html", description: "Metals with water and acid, displacement reactions and their energy changes",
     levels: [{ n: 1, id: "reactivity-l1", name: "Level 1 · Explorer" }, { n: 2, id: "reactivity-l2", name: "Level 2 · Investigator" }, { n: 3, id: "reactivity-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "mole", title: "The Mole & Avogadro", subject: "Chemistry", icon: "⚖️", color: "linear-gradient(135deg,#5c6bc0,#26a69a)", grades: ["10", "11", "12"],
+    path: "labs/mole/index.html", description: "Moles from mass, Avogadro's constant, gas volumes and reacting masses",
+    levels: [{ n: 1, id: "mole-l1", name: "Level 1 · Explorer" }, { n: 2, id: "mole-l2", name: "Level 2 · Investigator" }, { n: 3, id: "mole-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "bernoulli", title: "Fluid Flow (Bernoulli)", subject: "Physics", icon: "💧", color: "linear-gradient(135deg,#0277bd,#80deea)", grades: ["10", "11", "12"],
+    path: "labs/bernoulli/index.html", description: "Continuity, Bernoulli's pressure drop, Venturi meters and Torricelli's law",
+    levels: [{ n: 1, id: "bernoulli-l1", name: "Level 1 · Explorer" }, { n: 2, id: "bernoulli-l2", name: "Level 2 · Investigator" }, { n: 3, id: "bernoulli-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "bacteria", title: "Bacterial Growth & Antibiotics", subject: "Biology", icon: "🦠", color: "linear-gradient(135deg,#558b2f,#8e24aa)", grades: ["10", "11", "12"],
+    path: "labs/bacteria/index.html", description: "Growth curves, generation time, antibiotic doses and the evolution of resistance",
+    levels: [{ n: 1, id: "bacteria-l1", name: "Level 1 · Explorer" }, { n: 2, id: "bacteria-l2", name: "Level 2 · Investigator" }, { n: 3, id: "bacteria-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "hydrocarbons", title: "Organic Chemistry: Hydrocarbons", subject: "Chemistry", icon: "🛢️", color: "linear-gradient(135deg,#37474f,#ffb300)", grades: ["10", "11", "12"],
+    path: "labs/hydrocarbons/index.html", description: "Alkanes and alkenes, bromine water, combustion equations and cracking",
+    levels: [{ n: 1, id: "hydrocarbons-l1", name: "Level 1 · Explorer" }, { n: 2, id: "hydrocarbons-l2", name: "Level 2 · Investigator" }, { n: 3, id: "hydrocarbons-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "circular", title: "Circular Motion", subject: "Physics", icon: "🎡", color: "linear-gradient(135deg,#e53935,#ffca28)", grades: ["10", "11", "12"],
+    path: "labs/circular/index.html", description: "Centripetal force, cars on bends and roller-coaster loops",
+    levels: [{ n: 1, id: "circular-l1", name: "Level 1 · Explorer" }, { n: 2, id: "circular-l2", name: "Level 2 · Investigator" }, { n: 3, id: "circular-l3", name: "Level 3 · Expert" }]
   }
 ];
 
