@@ -480,6 +480,31 @@ window.S1971_LABS = [
     id: "efield", title: "Charges & Electric Fields", subject: "Physics", icon: "➕", color: "linear-gradient(135deg,#e53935,#1e88e5)", grades: ["10", "11", "12"],
     path: "labs/efield/index.html", description: "Field patterns, superposition, null points and electric potential",
     levels: [{ n: 1, id: "efield-l1", name: "Level 1 · Explorer" }, { n: 2, id: "efield-l2", name: "Level 2 · Investigator" }, { n: 3, id: "efield-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "kidney", title: "Kidney & Excretion", subject: "Biology", icon: "🫘", color: "linear-gradient(135deg,#8d6e63,#fbc02d)", grades: ["10", "11", "12"],
+    path: "labs/kidney/index.html", description: "Filtration, reabsorption, ADH, glucose in urine and kidney dialysis",
+    levels: [{ n: 1, id: "kidney-l1", name: "Level 1 · Explorer" }, { n: 2, id: "kidney-l2", name: "Level 2 · Investigator" }, { n: 3, id: "kidney-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "calor", title: "Calorimetry & Specific Heat", subject: "Chemistry", icon: "🌡️", color: "linear-gradient(135deg,#e53935,#64b5f6)", grades: ["10", "11", "12"],
+    path: "labs/calor/index.html", description: "Q = mcΔT, method of mixtures and enthalpy of combustion of fuels",
+    levels: [{ n: 1, id: "calor-l1", name: "Level 1 · Explorer" }, { n: 2, id: "calor-l2", name: "Level 2 · Investigator" }, { n: 3, id: "calor-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "transformer", title: "Generator & Transformer", subject: "Physics", icon: "🔌", color: "linear-gradient(135deg,#d35400,#1565c0)", grades: ["10", "11", "12"],
+    path: "labs/transformer/index.html", description: "AC generators, transformer turns ratio and National Grid power losses",
+    levels: [{ n: 1, id: "transformer-l1", name: "Level 1 · Explorer" }, { n: 2, id: "transformer-l2", name: "Level 2 · Investigator" }, { n: 3, id: "transformer-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "bloodgroups", title: "Blood Groups & Transfusion", subject: "Biology", icon: "🩸", color: "linear-gradient(135deg,#b71c1c,#8e24aa)", grades: ["10", "11", "12"],
+    path: "labs/bloodgroups/index.html", description: "ABO and Rh antigens, safe transfusions and inheritance of blood groups",
+    levels: [{ n: 1, id: "bloodgroups-l1", name: "Level 1 · Explorer" }, { n: 2, id: "bloodgroups-l2", name: "Level 2 · Investigator" }, { n: 3, id: "bloodgroups-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "reactivity", title: "Reactivity Series & Displacement", subject: "Chemistry", icon: "🧪", color: "linear-gradient(135deg,#78909c,#d35400)", grades: ["10", "11", "12"],
+    path: "labs/reactivity/index.html", description: "Metals with water and acid, displacement reactions and their energy changes",
+    levels: [{ n: 1, id: "reactivity-l1", name: "Level 1 · Explorer" }, { n: 2, id: "reactivity-l2", name: "Level 2 · Investigator" }, { n: 3, id: "reactivity-l3", name: "Level 3 · Expert" }]
   }
 ];
 
