@@ -580,6 +580,31 @@ window.S1971_LABS = [
     id: "quadrat", title: "Quadrat Sampling & Biodiversity", subject: "Biology", icon: "🌼", color: "linear-gradient(135deg,#7cb342,#fdd835)", grades: ["10", "11", "12"],
     path: "labs/quadrat/index.html", description: "Random quadrats, transects, population estimates and Simpson's diversity index",
     levels: [{ n: 1, id: "quadrat-l1", name: "Level 1 · Explorer" }, { n: 2, id: "quadrat-l2", name: "Level 2 · Investigator" }, { n: 3, id: "quadrat-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "water", title: "Water Treatment", subject: "Chemistry", icon: "🚰", color: "linear-gradient(135deg,#0277bd,#4dd0e1)", grades: ["10", "11", "12"],
+    path: "labs/water/index.html", description: "Screening, coagulation, filtration, desalination and chlorination: make river, well and seawater safe to drink",
+    levels: [{ n: 1, id: "water-l1", name: "Level 1 · Explorer" }, { n: 2, id: "water-l2", name: "Level 2 · Investigator" }, { n: 3, id: "water-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "solar", title: "Solar Panels & Renewable Energy", subject: "Physics", icon: "🔆", color: "linear-gradient(135deg,#f9a825,#1e88e5)", grades: ["10", "11", "12"],
+    path: "labs/solar/index.html", description: "Panel angle, area, efficiency, heat and clouds; wind turbines and P = ½ρAv³",
+    levels: [{ n: 1, id: "solar-l1", name: "Level 1 · Explorer" }, { n: 2, id: "solar-l2", name: "Level 2 · Investigator" }, { n: 3, id: "solar-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "reflex", title: "Reaction Time & Reflex Arc", subject: "Biology", icon: "🦵", color: "linear-gradient(135deg,#7b1fa2,#26a69a)", grades: ["10", "11", "12"],
+    path: "labs/reflex/index.html", description: "Reflex arcs and nerve damage, the ruler-drop test, myelin, synapses and impulse timing",
+    levels: [{ n: 1, id: "reflex-l1", name: "Level 1 · Explorer" }, { n: 2, id: "reflex-l2", name: "Level 2 · Investigator" }, { n: 3, id: "reflex-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "flower", title: "Flower Parts & Pollination", subject: "Biology", icon: "🌸", color: "linear-gradient(135deg,#ec407a,#9ccc65)", grades: ["10", "11", "12"],
+    path: "labs/flower/index.html", description: "Insect and wind flowers, pollen tube growth, self-incompatibility and double fertilisation",
+    levels: [{ n: 1, id: "flower-l1", name: "Level 1 · Explorer" }, { n: 2, id: "flower-l2", name: "Level 2 · Investigator" }, { n: 3, id: "flower-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "moon", title: "Moon Phases, Seasons & Eclipses", subject: "Physics", icon: "🌙", color: "linear-gradient(135deg,#283593,#ffca28)", grades: ["10", "11", "12"],
+    path: "labs/moon/index.html", description: "Moon phases, day length and noon Sun height, Earth's tilt, solar and lunar eclipses",
+    levels: [{ n: 1, id: "moon-l1", name: "Level 1 · Explorer" }, { n: 2, id: "moon-l2", name: "Level 2 · Investigator" }, { n: 3, id: "moon-l3", name: "Level 3 · Expert" }]
   }
 ];
 
