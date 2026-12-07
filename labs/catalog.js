@@ -455,6 +455,31 @@ window.S1971_LABS = [
     id: "kepler", title: "Kepler's Laws", subject: "Physics", icon: "🪐", color: "linear-gradient(135deg,#0d1b3e,#ffb300)", grades: ["10", "11", "12"],
     path: "labs/kepler/index.html", description: "Ellipses, equal areas and T² ∝ a³ for planets around stars",
     levels: [{ n: 1, id: "kepler-l1", name: "Level 1 · Explorer" }, { n: 2, id: "kepler-l2", name: "Level 2 · Investigator" }, { n: 3, id: "kepler-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "electro", title: "Electrolysis", subject: "Chemistry", icon: "⚡", color: "linear-gradient(135deg,#37474f,#fbc02d)", grades: ["10", "11", "12"],
+    path: "labs/electro/index.html", description: "Molten and aqueous electrolysis, predicting products and Faraday's calculations",
+    levels: [{ n: 1, id: "electro-l1", name: "Level 1 · Explorer" }, { n: 2, id: "electro-l2", name: "Level 2 · Investigator" }, { n: 3, id: "electro-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "gravforce", title: "Gravity Force Lab", subject: "Physics", icon: "🌍", color: "linear-gradient(135deg,#0d1b3e,#43a047)", grades: ["10", "11", "12"],
+    path: "labs/gravforce/index.html", description: "Newton's law of gravitation, the inverse-square law and planets' field strength",
+    levels: [{ n: 1, id: "gravforce-l1", name: "Level 1 · Explorer" }, { n: 2, id: "gravforce-l2", name: "Level 2 · Investigator" }, { n: 3, id: "gravforce-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "glucose", title: "Blood Sugar & Hormones", subject: "Biology", icon: "🩸", color: "linear-gradient(135deg,#c62828,#1565c0)", grades: ["10", "11", "12"],
+    path: "labs/glucose/index.html", description: "Insulin, glucagon, negative feedback, diabetes and insulin doses",
+    levels: [{ n: 1, id: "glucose-l1", name: "Level 1 · Explorer" }, { n: 2, id: "glucose-l2", name: "Level 2 · Investigator" }, { n: 3, id: "glucose-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "ksp", title: "Salts & Solubility (Ksp)", subject: "Chemistry", icon: "🧂", color: "linear-gradient(135deg,#6a1b9a,#fdd835)", grades: ["10", "11", "12"],
+    path: "labs/ksp/index.html", description: "Precipitation, Q vs Ksp, molar solubility and the common ion effect",
+    levels: [{ n: 1, id: "ksp-l1", name: "Level 1 · Explorer" }, { n: 2, id: "ksp-l2", name: "Level 2 · Investigator" }, { n: 3, id: "ksp-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "efield", title: "Charges & Electric Fields", subject: "Physics", icon: "➕", color: "linear-gradient(135deg,#e53935,#1e88e5)", grades: ["10", "11", "12"],
+    path: "labs/efield/index.html", description: "Field patterns, superposition, null points and electric potential",
+    levels: [{ n: 1, id: "efield-l1", name: "Level 1 · Explorer" }, { n: 2, id: "efield-l2", name: "Level 2 · Investigator" }, { n: 3, id: "efield-l3", name: "Level 3 · Expert" }]
   }
 ];
 
