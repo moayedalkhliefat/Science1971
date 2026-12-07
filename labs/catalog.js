@@ -605,6 +605,11 @@ window.S1971_LABS = [
     id: "moon", title: "Moon Phases, Seasons & Eclipses", subject: "Physics", icon: "🌙", color: "linear-gradient(135deg,#283593,#ffca28)", grades: ["10", "11", "12"],
     path: "labs/moon/index.html", description: "Moon phases, day length and noon Sun height, Earth's tilt, solar and lunar eclipses",
     levels: [{ n: 1, id: "moon-l1", name: "Level 1 · Explorer" }, { n: 2, id: "moon-l2", name: "Level 2 · Investigator" }, { n: 3, id: "moon-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "classify", title: "Classification & Dichotomous Keys", subject: "Biology", icon: "🔑", color: "linear-gradient(135deg,#6d4c41,#66bb6a)", grades: ["10", "11", "12"],
+    path: "labs/classify/index.html", description: "Dichotomous keys, three domains and the kingdoms, binomial names and cladograms",
+    levels: [{ n: 1, id: "classify-l1", name: "Level 1 · Explorer" }, { n: 2, id: "classify-l2", name: "Level 2 · Investigator" }, { n: 3, id: "classify-l3", name: "Level 3 · Expert" }]
   }
 ];
 
