@@ -530,6 +530,31 @@ window.S1971_LABS = [
     id: "circular", title: "Circular Motion", subject: "Physics", icon: "🎡", color: "linear-gradient(135deg,#e53935,#ffca28)", grades: ["10", "11", "12"],
     path: "labs/circular/index.html", description: "Centripetal force, cars on bends and roller-coaster loops",
     levels: [{ n: 1, id: "circular-l1", name: "Level 1 · Explorer" }, { n: 2, id: "circular-l2", name: "Level 2 · Investigator" }, { n: 3, id: "circular-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "predprey", title: "Predator–Prey Populations", subject: "Biology", icon: "🦊", color: "linear-gradient(135deg,#8d6e63,#e65100)", grades: ["10", "11", "12"],
+    path: "labs/predprey/index.html", description: "Rabbit and fox cycles, carrying capacity, hunting, disease and equilibrium",
+    levels: [{ n: 1, id: "predprey-l1", name: "Level 1 · Explorer" }, { n: 2, id: "predprey-l2", name: "Level 2 · Investigator" }, { n: 3, id: "predprey-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "molight", title: "Molecules & Light", subject: "Chemistry", icon: "🌈", color: "linear-gradient(135deg,#7b1fa2,#c62828)", grades: ["10", "11", "12"],
+    path: "labs/molight/index.html", description: "Microwaves, infrared, visible and UV photons: rotation, vibration and bond breaking",
+    levels: [{ n: 1, id: "molight-l1", name: "Level 1 · Explorer" }, { n: 2, id: "molight-l2", name: "Level 2 · Investigator" }, { n: 3, id: "molight-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "doppler", title: "Doppler Effect", subject: "Physics", icon: "🚑", color: "linear-gradient(135deg,#e53935,#3949ab)", grades: ["10", "11", "12"],
+    path: "labs/doppler/index.html", description: "Moving sirens, the Doppler equations, red shift and Hubble's law",
+    levels: [{ n: 1, id: "doppler-l1", name: "Level 1 · Explorer" }, { n: 2, id: "doppler-l2", name: "Level 2 · Investigator" }, { n: 3, id: "doppler-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "breathing", title: "Breathing & Lung Volume", subject: "Biology", icon: "🫁", color: "linear-gradient(135deg,#f06292,#1565c0)", grades: ["10", "11", "12"],
+    path: "labs/breathing/index.html", description: "Ventilation mechanism, spirometer traces and lung function tests (asthma, emphysema)",
+    levels: [{ n: 1, id: "breathing-l1", name: "Level 1 · Explorer" }, { n: 2, id: "breathing-l2", name: "Level 2 · Investigator" }, { n: 3, id: "breathing-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "rusting", title: "Rusting & Corrosion", subject: "Chemistry", icon: "🔩", color: "linear-gradient(135deg,#a0522d,#78909c)", grades: ["10", "11", "12"],
+    path: "labs/rusting/index.html", description: "Conditions for rusting, barrier and sacrificial protection, and corrosion rates",
+    levels: [{ n: 1, id: "rusting-l1", name: "Level 1 · Explorer" }, { n: 2, id: "rusting-l2", name: "Level 2 · Investigator" }, { n: 3, id: "rusting-l3", name: "Level 3 · Expert" }]
   }
 ];
 
