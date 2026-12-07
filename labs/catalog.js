@@ -555,6 +555,31 @@ window.S1971_LABS = [
     id: "rusting", title: "Rusting & Corrosion", subject: "Chemistry", icon: "🔩", color: "linear-gradient(135deg,#a0522d,#78909c)", grades: ["10", "11", "12"],
     path: "labs/rusting/index.html", description: "Conditions for rusting, barrier and sacrificial protection, and corrosion rates",
     levels: [{ n: 1, id: "rusting-l1", name: "Level 1 · Explorer" }, { n: 2, id: "rusting-l2", name: "Level 2 · Investigator" }, { n: 3, id: "rusting-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "tunnel", title: "Quantum Tunneling", subject: "Physics", icon: "🌀", color: "linear-gradient(135deg,#3949ab,#00acc1)", grades: ["10", "11", "12"],
+    path: "labs/tunnel/index.html", description: "Wave particles through barriers: width, height, mass, STM and resonance",
+    levels: [{ n: 1, id: "tunnel-l1", name: "Level 1 · Explorer" }, { n: 2, id: "tunnel-l2", name: "Level 2 · Investigator" }, { n: 3, id: "tunnel-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "carbon", title: "Carbon Cycle", subject: "Biology", icon: "🌳", color: "linear-gradient(135deg,#2e7d32,#0288d1)", grades: ["10", "11", "12"],
+    path: "labs/carbon/index.html", description: "Photosynthesis, respiration, decomposition, fossil fuels, ocean pH and net zero",
+    levels: [{ n: 1, id: "carbon-l1", name: "Level 1 · Explorer" }, { n: 2, id: "carbon-l2", name: "Level 2 · Investigator" }, { n: 3, id: "carbon-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "polymers", title: "Polymers", subject: "Chemistry", icon: "🧶", color: "linear-gradient(135deg,#8e24aa,#1e88e5)", grades: ["10", "11", "12"],
+    path: "labs/polymers/index.html", description: "Addition and condensation polymers, cross-links, LDPE/HDPE, nylon, polyester and starch",
+    levels: [{ n: 1, id: "polymers-l1", name: "Level 1 · Explorer" }, { n: 2, id: "polymers-l2", name: "Level 2 · Investigator" }, { n: 3, id: "polymers-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "emspec", title: "Electromagnetic Spectrum", subject: "Physics", icon: "📡", color: "linear-gradient(135deg,#6a1b9a,#f9a825)", grades: ["10", "11", "12"],
+    path: "labs/emspec/index.html", description: "Radio to gamma: c = fλ, photon energy, uses, dangers and the atmosphere",
+    levels: [{ n: 1, id: "emspec-l1", name: "Level 1 · Explorer" }, { n: 2, id: "emspec-l2", name: "Level 2 · Investigator" }, { n: 3, id: "emspec-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "quadrat", title: "Quadrat Sampling & Biodiversity", subject: "Biology", icon: "🌼", color: "linear-gradient(135deg,#7cb342,#fdd835)", grades: ["10", "11", "12"],
+    path: "labs/quadrat/index.html", description: "Random quadrats, transects, population estimates and Simpson's diversity index",
+    levels: [{ n: 1, id: "quadrat-l1", name: "Level 1 · Explorer" }, { n: 2, id: "quadrat-l2", name: "Level 2 · Investigator" }, { n: 3, id: "quadrat-l3", name: "Level 3 · Expert" }]
   }
 ];
 
