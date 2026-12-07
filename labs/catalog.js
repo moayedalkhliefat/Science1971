@@ -430,6 +430,31 @@ window.S1971_LABS = [
     id: "rutherford", title: "Rutherford Scattering", subject: "Physics", icon: "🎯", color: "linear-gradient(135deg,#ffb300,#0d1b3e)", grades: ["all"],
     path: "labs/rutherford/index.html", description: "Alpha particles, gold foil and the discovery of the nucleus",
     levels: [{ n: 1, id: "rutherford-l1", name: "Level 1 · Explorer" }, { n: 2, id: "rutherford-l2", name: "Level 2 · Investigator" }, { n: 3, id: "rutherford-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "flame", title: "Flame Tests & Emission Spectra", subject: "Chemistry", icon: "🔥", color: "linear-gradient(135deg,#e0103c,#ffb300)", grades: ["10", "11", "12"],
+    path: "labs/flame/index.html", description: "Flame colours, line spectra and photon energy (E = hf)",
+    levels: [{ n: 1, id: "flame-l1", name: "Level 1 · Explorer" }, { n: 2, id: "flame-l2", name: "Level 2 · Investigator" }, { n: 3, id: "flame-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "ohm", title: "Ohm's Law & Resistance in a Wire", subject: "Physics", icon: "🔌", color: "linear-gradient(135deg,#455a64,#ff8f00)", grades: ["10", "11", "12"],
+    path: "labs/ohm/index.html", description: "Ohm's law, resistivity R = ρL/A and I–V graphs of lamps and diodes",
+    levels: [{ n: 1, id: "ohm-l1", name: "Level 1 · Explorer" }, { n: 2, id: "ohm-l2", name: "Level 2 · Investigator" }, { n: 3, id: "ohm-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "immune", title: "Immune System & Antibodies", subject: "Biology", icon: "🛡️", color: "linear-gradient(135deg,#1565c0,#e53935)", grades: ["10", "11", "12"],
+    path: "labs/immune/index.html", description: "Antigens, antibodies, memory cells, vaccines and antibiotics",
+    levels: [{ n: 1, id: "immune-l1", name: "Level 1 · Explorer" }, { n: 2, id: "immune-l2", name: "Level 2 · Investigator" }, { n: 3, id: "immune-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "galvanic", title: "Galvanic Cells", subject: "Chemistry", icon: "🔋", color: "linear-gradient(135deg,#d35400,#1565c0)", grades: ["10", "11", "12"],
+    path: "labs/galvanic/index.html", description: "Electrode potentials, anode and cathode, E°cell and the Nernst equation",
+    levels: [{ n: 1, id: "galvanic-l1", name: "Level 1 · Explorer" }, { n: 2, id: "galvanic-l2", name: "Level 2 · Investigator" }, { n: 3, id: "galvanic-l3", name: "Level 3 · Expert" }]
+  },
+  {
+    id: "kepler", title: "Kepler's Laws", subject: "Physics", icon: "🪐", color: "linear-gradient(135deg,#0d1b3e,#ffb300)", grades: ["10", "11", "12"],
+    path: "labs/kepler/index.html", description: "Ellipses, equal areas and T² ∝ a³ for planets around stars",
+    levels: [{ n: 1, id: "kepler-l1", name: "Level 1 · Explorer" }, { n: 2, id: "kepler-l2", name: "Level 2 · Investigator" }, { n: 3, id: "kepler-l3", name: "Level 3 · Expert" }]
   }
 ];
 
