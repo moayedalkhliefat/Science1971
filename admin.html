@@ -13,8 +13,12 @@
 <nav class="rail">
   <a class="lg" href="admin.html" title="Science 1971">🧪</a>
   <button class="ri active" data-atab="teachers">🧑‍🏫<small>Teachers</small></button>
-  <button class="ri" data-atab="schools">🏫<small>Schools</small></button>
-  <a class="ri" href="teacher.html">📊<small>Students &amp; Results</small></a>
+  <button class="ri" data-atab="schools">🏛️<small>Schools</small></button>
+  <a class="ri" href="teacher.html#students">🧑‍🎓<small>Students</small></a>
+  <a class="ri" href="teacher.html#results">📊<small>Results</small></a>
+  <a class="ri" href="teacher.html#charts">📈<small>Charts</small></a>
+  <a class="ri" href="teacher.html#classes">🏫<small>Class labs</small></a>
+  <a class="ri" href="teacher.html#labs">🔬<small>Preview</small></a>
   <div class="spacer"></div>
   <a class="ri" href="about.html">ℹ️<small>About</small></a>
   <button class="ri" onclick="S1971.changePasswordDialog()">🔑<small>Password</small></button>
@@ -28,7 +32,7 @@
   <div class="dash-body">
     <div class="minis three">
       <div class="mini"><div><span class="l">Teachers</span><b id="s-teachers">0</b></div><span>🧑‍🏫</span></div>
-      <div class="mini"><div><span class="l">Schools</span><b id="s-schools">0</b></div><span>🏫</span></div>
+      <div class="mini"><div><span class="l">Schools</span><b id="s-schools">0</b></div><span>🏛️</span></div>
       <div class="mini"><div><span class="l">Students in total</span><b id="s-students">0</b></div><span>🧑‍🎓</span></div>
     </div>
 
@@ -42,7 +46,7 @@
           <label>Username (no spaces)<input id="t-user" placeholder="e.g. Sara" required></label>
           <label>Password (6+ characters)<input id="t-pass" required></label>
           <label><span>School</span><div id="t-school" style="margin-top:7px"></div></label>
-          <p class="muted small" style="margin:-4px 0 12px">School missing? Add it in <a href="#" id="go-schools">🏫 Schools</a> first.</p>
+          <p class="muted small" style="margin:-4px 0 12px">School missing? Add it in <a href="#" id="go-schools">🏛️ Schools</a> first.</p>
           <button class="btn green" type="submit" style="width:100%">Create teacher account</button>
         </form>
       </div>
@@ -63,7 +67,7 @@
         </form>
       </div>
       <div class="panel">
-        <div class="panel-h"><b>🏫 Schools</b><span class="muted small">A school can be removed only when no teacher uses it.</span></div>
+        <div class="panel-h"><b>🏛️ Schools</b><span class="muted small">A school can be removed only when no teacher uses it.</span></div>
         <div class="table-wrap" style="max-height:560px"><table id="sc-table"></table></div>
       </div>
     </section>
@@ -89,11 +93,13 @@ let PICK = null;
 // ---------- rail tabs ----------
 function showTab(t) {
   document.querySelectorAll(".rail [data-atab]").forEach(x => x.classList.toggle("active", x.dataset.atab === t));
+  try { history.replaceState(null, "", "#" + t); } catch (e) {}
   ["teachers", "schools"].forEach(k => document.getElementById("atab-" + k).classList.toggle("hidden", k !== t));
   document.getElementById("page-title").textContent = t === "schools" ? "Schools" : "Teachers";
 }
 document.querySelectorAll(".rail [data-atab]").forEach(b => b.onclick = () => showTab(b.dataset.atab));
 document.getElementById("go-schools").onclick = e => { e.preventDefault(); showTab("schools"); };
+if (location.hash === "#schools") showTab("schools");
 
 // ---------- schools ----------
 async function loadSchoolsTable() {
