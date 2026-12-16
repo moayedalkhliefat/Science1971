@@ -1,5 +1,5 @@
 "use strict";
-// ===== Heat Transfer — Science Lab 1971 =====
+// ===== Heat Transfer — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const CUP = { metal: { n: "Metal mug", k: 0.06, c: "#b0bec5" }, glass: { n: "Glass", k: 0.04, c: "#e1f5fe" }, foam: { n: "Polystyrene foam", k: 0.015, c: "#fafafa" } };

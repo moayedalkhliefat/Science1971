@@ -1,5 +1,5 @@
 "use strict";
-// ===== Galvanic Cells — Science Lab 1971 =====
+// ===== Galvanic Cells — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const r3 = x => Math.round(x * 1000) / 1000;

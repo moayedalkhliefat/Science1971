@@ -1,5 +1,5 @@
 "use strict";
-// ===== Sound & Hearing — Science Lab 1971 =====
+// ===== Sound & Hearing — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const MED = { air: { n: "Air", v: 340 }, water: { n: "Water", v: 1500 }, steel: { n: "Steel", v: 5000 } };

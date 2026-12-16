@@ -1,5 +1,5 @@
 "use strict";
-// ===== Build a Molecule — Science Lab 1971 =====
+// ===== Build a Molecule — Science 1971 =====
 (function () {
 const E = LabEngine, choice = E.choice, T = E.svgText;
 const EL = { H: { c: "#fafafa", s: "#90a4ae", t: "#263238", r: 15, v: 1, n: "hydrogen" }, C: { c: "#424242", s: "#111", t: "#fff", r: 21, v: 4, n: "carbon" }, N: { c: "#1e88e5", s: "#0d47a1", t: "#fff", r: 21, v: 3, n: "nitrogen" },

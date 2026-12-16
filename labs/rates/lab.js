@@ -1,5 +1,5 @@
 "use strict";
-// ===== Reaction Rates — Science Lab 1971 =====
+// ===== Reaction Rates — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const SIZE = { lumps: { f: 1, n: "Large lumps" }, granules: { f: 2, n: "Granules" }, powder: { f: 4, n: "Powder" } };

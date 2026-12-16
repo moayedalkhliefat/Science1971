@@ -1,5 +1,5 @@
 "use strict";
-// ===== Electrolysis — Science Lab 1971 =====
+// ===== Electrolysis — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const F = 96500, VM = 24000; // C/mol, cm³/mol at RTP

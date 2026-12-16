@@ -1,5 +1,5 @@
 "use strict";
-// ===== Reactivity Series & Displacement — Science Lab 1971 =====
+// ===== Reactivity Series & Displacement — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const r1 = x => Math.round(x * 10) / 10;

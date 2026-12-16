@@ -1,5 +1,5 @@
 "use strict";
-// ===== Bending Light — Science Lab 1971 =====
+// ===== Bending Light — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const MED = { air: { n: 1, c: "#f5f9ff", name: "Air" }, water: { n: 1.33, c: "#b3e5fc", name: "Water" }, glass: { n: 1.5, c: "#d7ecf2", name: "Glass" }, diamond: { n: 2.42, c: "#ede7f6", name: "Diamond" }, X: { n: 1.6, c: "#fff3e0", name: "Mystery X" } };

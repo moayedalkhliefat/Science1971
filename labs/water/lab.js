@@ -1,5 +1,5 @@
 "use strict";
-// ===== Water Treatment — Science Lab 1971 =====
+// ===== Water Treatment — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const SRC = { river: { n: "river water", ic: "🏞️", t: 120, b: 5000, salt: 300, pH: 7.4, debris: true }, ground: { n: "groundwater (well)", ic: "⛰️", t: 5, b: 50, salt: 400, pH: 7.2, debris: false }, sea: { n: "seawater", ic: "🌊", t: 10, b: 500, salt: 35000, pH: 8.1, debris: true } };

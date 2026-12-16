@@ -1,5 +1,5 @@
 "use strict";
-// ===== Balancing Act (moments) — Science Lab 1971 =====
+// ===== Balancing Act (moments) — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const MASSES = [5, 10, 15, 20, 30];

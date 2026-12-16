@@ -1,5 +1,5 @@
 "use strict";
-// ===== States of Matter — Science Lab 1971 =====
+// ===== States of Matter — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const SUB = {

@@ -1,5 +1,5 @@
 "use strict";
-// ===== Concentration & Molarity — Science Lab 1971 =====
+// ===== Concentration & Molarity — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const SOL = { cuso4: { n: "Copper sulfate", f: "CuSO₄", M: 160, col: [30, 110, 220], sat: 1.4 }, kmno4: { n: "Potassium permanganate", f: "KMnO₄", M: 158, col: [120, 30, 150], sat: 0.4 },

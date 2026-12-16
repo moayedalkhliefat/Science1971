@@ -1,5 +1,5 @@
 "use strict";
-// ===== Molecule Shapes (VSEPR) — Science Lab 1971 =====
+// ===== Molecule Shapes (VSEPR) — Science 1971 =====
 (function () {
 const E = LabEngine, choice = E.choice, T = E.svgText;
 const SHAPE = { "2,0": ["linear", "180°"], "3,0": ["trigonal planar", "120°"], "2,1": ["bent", "about 118°"], "4,0": ["tetrahedral", "109.5°"], "3,1": ["trigonal pyramidal", "107°"], "2,2": ["bent", "104.5°"],

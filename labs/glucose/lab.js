@@ -1,5 +1,5 @@
 "use strict";
-// ===== Blood Sugar & Hormones — Science Lab 1971 =====
+// ===== Blood Sugar & Hormones — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const r1 = x => Math.round(x * 10) / 10;

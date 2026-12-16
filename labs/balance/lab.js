@@ -1,5 +1,5 @@
 "use strict";
-// ===== Balancing Chemical Equations — Science Lab 1971 =====
+// ===== Balancing Chemical Equations — Science 1971 =====
 (function () {
 const E = LabEngine, choice = E.choice, T = E.svgText;
 const SUBD = "₀₁₂₃₄₅₆₇₈₉";

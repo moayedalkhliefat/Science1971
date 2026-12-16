@@ -1,5 +1,5 @@
 "use strict";
-// ===== Flower Parts & Pollination — Science Lab 1971 =====
+// ===== Flower Parts & Pollination — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const IDEAL = { insect: { petals: "big", nectar: true, scent: true, parts: "in", pollen: "sticky" }, wind: { petals: "small", nectar: false, scent: false, parts: "out", pollen: "light" } };

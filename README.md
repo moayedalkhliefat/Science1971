@@ -1,4 +1,4 @@
-# 🧪 Science Lab 1971 — Virtual Science Lab
+# 🧪 Science 1971 — Virtual Science Lab
 
 Built by **Mr. Moayed Alkhliefat**, Science Teacher, ATS-AQB.
 

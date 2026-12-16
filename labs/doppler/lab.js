@@ -1,5 +1,5 @@
 "use strict";
-// ===== Doppler Effect — Science Lab 1971 =====
+// ===== Doppler Effect — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const V = 340, C = 300000, H0 = 70, r1 = x => Math.round(x * 10) / 10, r3 = x => Math.round(x * 1000) / 1000;

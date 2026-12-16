@@ -1,5 +1,5 @@
 "use strict";
-// ===== pH Scale — Science Lab 1971 =====
+// ===== pH Scale — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const LIQ = {

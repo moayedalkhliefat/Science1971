@@ -1,5 +1,5 @@
 "use strict";
-// ===== Pulleys & Gears — Science Lab 1971 =====
+// ===== Pulleys & Gears — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const SYS = { 1: "Single fixed pulley (1 rope)", 2: "Movable pulley (2 ropes)", 3: "Block and tackle (3 ropes)", 4: "Block and tackle (4 ropes)" };

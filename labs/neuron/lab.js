@@ -1,5 +1,5 @@
 "use strict";
-// ===== Neuron — Science Lab 1971 =====
+// ===== Neuron — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const REST = -70, THR = -55, PEAK = 40;

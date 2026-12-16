@@ -1,5 +1,5 @@
 "use strict";
-// ===== Moon Phases, Seasons & Eclipses — Science Lab 1971 =====
+// ===== Moon Phases, Seasons & Eclipses — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI, r1 = x => Math.round(x * 10) / 10;

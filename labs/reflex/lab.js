@@ -1,5 +1,5 @@
 "use strict";
-// ===== Reaction Time & Reflex Arc — Science Lab 1971 =====
+// ===== Reaction Time & Reflex Arc — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const STIM = { hot: { ic: "🔥", n: "hand touches a hot plate", rec: "pain receptors in skin", eff: "biceps muscle", act: "hand pulls away", cns: "spinal cord", ms: 35 }, knee: { ic: "🔨", n: "tap below the kneecap", rec: "stretch receptors", eff: "thigh muscle", act: "leg kicks", cns: "spinal cord", ms: 30 }, blink: { ic: "💨", n: "dust blows at the eye", rec: "receptors in the cornea", eff: "eyelid muscle", act: "eye blinks", cns: "brainstem", ms: 40 } };

@@ -1,5 +1,5 @@
 "use strict";
-// ===== Organic Chemistry: Hydrocarbons — Science Lab 1971 =====
+// ===== Organic Chemistry: Hydrocarbons — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const PRE = ["meth", "eth", "prop", "but", "pent", "hex", "hept", "oct"];

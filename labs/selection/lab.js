@@ -1,5 +1,5 @@
 "use strict";
-// ===== Natural Selection — Science Lab 1971 =====
+// ===== Natural Selection — Science 1971 =====
 (function () {
 const E = LabEngine, choice = E.choice, T = E.svgText;
 const TYPES = ["bs", "bl", "ws", "wl"];

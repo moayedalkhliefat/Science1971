@@ -1,5 +1,5 @@
 "use strict";
-// ===== Circular Motion — Science Lab 1971 =====
+// ===== Circular Motion — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const r1 = x => Math.round(x * 10) / 10, r2 = x => Math.round(x * 100) / 100, GR = 9.81;

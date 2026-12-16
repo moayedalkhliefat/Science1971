@@ -1,5 +1,5 @@
 "use strict";
-// ===== Predator–Prey Populations — Science Lab 1971 =====
+// ===== Predator–Prey Populations — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const FOOD = { low: 1000, med: 2000, high: 4000 }, HUNT = { none: 0, some: 0.25, heavy: 0.6 };

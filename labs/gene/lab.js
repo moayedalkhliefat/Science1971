@@ -1,5 +1,5 @@
 "use strict";
-// ===== Gene Expression — Science Lab 1971 =====
+// ===== Gene Expression — Science 1971 =====
 (function () {
 const E = LabEngine, choice = E.choice, T = E.svgText;
 // standard genetic code (order U C A G)

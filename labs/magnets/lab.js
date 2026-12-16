@@ -1,5 +1,5 @@
 "use strict";
-// ===== Magnets & Electromagnets — Science Lab 1971 =====
+// ===== Magnets & Electromagnets — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const strength = s => s.turns * s.I * (s.core ? 1 : 0.1);

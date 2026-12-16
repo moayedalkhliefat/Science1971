@@ -1,5 +1,5 @@
 "use strict";
-// ===== Greenhouse Effect — Science Lab 1971 =====
+// ===== Greenhouse Effect — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const r1 = x => Math.round(x * 10) / 10;

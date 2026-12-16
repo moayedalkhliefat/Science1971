@@ -1,5 +1,5 @@
 "use strict";
-// ===== Energy Forms & Changes — Science Lab 1971 =====
+// ===== Energy Forms & Changes — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const SRC = { sun: { n: "Sun", i: "☀️", out: "light" }, tap: { n: "Running water", i: "🚰", out: "kinetic" }, bike: { n: "Cyclist", i: "🚴", out: "kinetic" } };

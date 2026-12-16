@@ -1,5 +1,5 @@
 "use strict";
-// ===== Cells & Microscope — Science Lab 1971 =====
+// ===== Cells & Microscope — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const SPEC = { onion: { name: "Onion skin (plant)", size: 250, stain: "iodine" }, cheek: { name: "Cheek cells (animal)", size: 60, stain: "methylene blue" },

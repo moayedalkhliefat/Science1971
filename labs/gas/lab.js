@@ -1,5 +1,5 @@
 "use strict";
-// ===== Gas Properties — Science Lab 1971 =====
+// ===== Gas Properties — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const P = s => Math.round(s.N * s.T / (3000 * s.V) * 1000) / 1000; // atm: 100 particles, 300 K, 10 L → 1 atm

@@ -1,5 +1,5 @@
 "use strict";
-// ===== Mouse Genetics (Punnett squares) — Science Lab 1971 =====
+// ===== Mouse Genetics (Punnett squares) — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const GT = ["BB", "Bb", "bb"], BLACK = "#3b3330", WHITE = "#f7f5f2";

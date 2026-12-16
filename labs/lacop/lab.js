@@ -1,5 +1,5 @@
 "use strict";
-// ===== Gene Machine: Lac Operon — Science Lab 1971 =====
+// ===== Gene Machine: Lac Operon — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const LACI = { wt: "lacI⁺ (normal)", minus: "lacI⁻ (no repressor)", sup: "lacIˢ (super-repressor)" };

@@ -1,5 +1,5 @@
 "use strict";
-// ===== Masses & Springs — Science Lab 1971 =====
+// ===== Masses & Springs — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const g = 10, LIMIT = 40; // cm

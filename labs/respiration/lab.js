@@ -1,5 +1,5 @@
 "use strict";
-// ===== Cell Respiration (yeast) — Science Lab 1971 =====
+// ===== Cell Respiration (yeast) — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const SUG = { glucose: { n: "Glucose", f: 1 }, sucrose: { n: "Sucrose", f: 0.8 }, starch: { n: "Starch", f: 0.05 }, none: { n: "No sugar", f: 0 } };

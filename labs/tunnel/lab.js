@@ -1,5 +1,5 @@
 "use strict";
-// ===== Quantum Tunneling — Science Lab 1971 =====
+// ===== Quantum Tunneling — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const K = 5.1231, PART = { e: { name: "electron", m: 1, emo: "🔵" }, p: { name: "proton", m: 1836, emo: "🔴" } };

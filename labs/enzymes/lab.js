@@ -1,5 +1,5 @@
 "use strict";
-// ===== Enzymes — Science Lab 1971 =====
+// ===== Enzymes — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const ENZ = { amylase: { n: "Amylase", pH: 7, sub: "starch", where: "mouth & small intestine" }, pepsin: { n: "Pepsin", pH: 2, sub: "protein", where: "stomach" }, lipase: { n: "Lipase", pH: 8, sub: "fat", where: "small intestine" } };

@@ -1,5 +1,5 @@
 "use strict";
-// ===== Generator & Transformer — Science Lab 1971 =====
+// ===== Generator & Transformer — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const r1 = x => Math.round(x * 10) / 10, r2 = x => Math.round(x * 100) / 100, r3 = x => Math.round(x * 1000) / 1000;

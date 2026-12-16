@@ -1,5 +1,5 @@
 "use strict";
-// ===== Flame Tests & Emission Spectra — Science Lab 1971 =====
+// ===== Flame Tests & Emission Spectra — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const r2 = x => Math.round(x * 100) / 100;

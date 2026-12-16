@@ -1,5 +1,5 @@
 "use strict";
-// ===== Sugar & Salt Solutions — Science Lab 1971 =====
+// ===== Sugar & Salt Solutions — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const SOLUB = 360; // g of salt per litre of water

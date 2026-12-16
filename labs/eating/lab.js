@@ -1,5 +1,5 @@
 "use strict";
-// ===== Eating & Exercise (energy balance) — Science Lab 1971 =====
+// ===== Eating & Exercise (energy balance) — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const KJ = { c: 17, p: 17, f: 37 }; // kJ per gram of carbohydrate, protein, fat

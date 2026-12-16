@@ -1,5 +1,5 @@
 "use strict";
-// ===== Ionic & Covalent Bonding — Science Lab 1971 =====
+// ===== Ionic & Covalent Bonding — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const EL = { Na: { n: "Sodium", v: 1, m: true, c: "#8e24aa" }, Mg: { n: "Magnesium", v: 2, m: true, c: "#5e35b1" }, Al: { n: "Aluminium", v: 3, m: true, c: "#3949ab" },

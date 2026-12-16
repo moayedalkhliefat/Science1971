@@ -1,5 +1,5 @@
 "use strict";
-// ===== Electromagnetic Spectrum — Science Lab 1971 =====
+// ===== Electromagnetic Spectrum — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const C = 3e8, HC = 1.24e-6;

@@ -1,5 +1,5 @@
 "use strict";
-// ===== Plant Transpiration (potometer) — Science Lab 1971 =====
+// ===== Plant Transpiration (potometer) — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const LIGHT = { dark: 0.3, dim: 0.7, bright: 1 }, WIND = { none: 1, low: 1.5, high: 2 }, COVER = { none: 1, top: 0.9, bottom: 0.2, both: 0.1 };

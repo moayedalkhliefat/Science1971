@@ -1,5 +1,5 @@
 "use strict";
-// ===== Isotopes & Atomic Mass — Science Lab 1971 =====
+// ===== Isotopes & Atomic Mass — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const EL = { H: { z: 1, n: "hydrogen", st: [1, 2] }, He: { z: 2, n: "helium", st: [3, 4] }, Li: { z: 3, n: "lithium", st: [6, 7] }, C: { z: 6, n: "carbon", st: [12, 13] }, N: { z: 7, n: "nitrogen", st: [14, 15] },

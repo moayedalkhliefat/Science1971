@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Science Lab 1971 · Virtual Science Lab</title>
+<title>Science 1971 · Virtual Science Lab</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -29,6 +29,8 @@
   .lg-btn:hover{background:#172f70}.lg-btn:disabled{opacity:.6;cursor:default}
   .lg-help{color:#64748b;font-size:.88rem;margin:16px 0 0;text-align:center;line-height:1.45}.lg-help b{color:#1e3a8a}
   .lg-foot{position:absolute;bottom:26px;left:clamp(28px,6.5vw,90px);color:#94a3b8;font-size:.8rem}
+  .lg-about{position:absolute;top:44px;right:clamp(28px,6.5vw,90px);font-weight:600;font-size:.92rem;color:#1e3a8a;text-decoration:none;padding:8px 14px;border:1.5px solid #e2e8f0;border-radius:10px}
+  .lg-about:hover{background:#f1f5f9}
   .lg-panel{position:relative;margin:18px;border-radius:26px;color:#fff;overflow:hidden;padding:56px clamp(30px,4.7vw,64px);display:flex;flex-direction:column;justify-content:center;
     background-color:#0f2a5c;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(circle at 85% 15%,#2563eb 0,transparent 45%),radial-gradient(circle at 10% 95%,#0ea5e9 0,transparent 40%);background-size:36px 36px,36px 36px,100% 100%,100% 100%}
   .lg-panel h2{font-family:'Inter',system-ui,sans-serif;font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.12;margin:0 0 16px;letter-spacing:-.03em;font-weight:700;color:#fff}
@@ -39,14 +41,15 @@
   .lg-subj{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}.lg-subj span{padding:7px 14px;border-radius:8px;font-weight:600;font-size:.88rem}
   @media (max-width:880px){
     body.login{grid-template-columns:1fr}
-    .lg-form{padding:100px 24px 30px;align-items:center}.lg-foot{position:static;margin-top:26px;text-align:center}
+    .lg-form{padding:100px 24px 30px;align-items:center}.lg-about{top:36px;right:24px}.lg-foot{position:static;margin-top:26px;text-align:center}
     .lg-panel{margin:0 14px 14px;padding:34px 26px}
   }
 </style>
 </head>
 <body class="login">
 <main class="lg-form">
-  <a class="lg-logo" href="./"><span class="m">🔬</span>Science Lab 1971</a>
+  <a class="lg-logo" href="./"><span class="m">🔬</span>Science 1971</a>
+  <a class="lg-about" href="about.html">ℹ️ About</a>
   <div class="lg-inner">
     <h1>Welcome back</h1>
     <p class="lg-sub">Sign in to continue to your virtual labs.</p>

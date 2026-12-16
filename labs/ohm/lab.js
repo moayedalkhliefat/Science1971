@@ -1,5 +1,5 @@
 "use strict";
-// ===== Ohm's Law & Resistance in a Wire — Science Lab 1971 =====
+// ===== Ohm's Law & Resistance in a Wire — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const r2 = x => Math.round(x * 100) / 100, r3 = x => Math.round(x * 1000) / 1000;

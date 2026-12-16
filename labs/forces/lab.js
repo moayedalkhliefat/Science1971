@@ -1,5 +1,5 @@
 "use strict";
-// ===== Forces & Motion — Science Lab 1971 =====
+// ===== Forces & Motion — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const TRUN = 4; // seconds of motion in every run

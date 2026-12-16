@@ -1,5 +1,5 @@
 "use strict";
-// ===== Separating Mixtures — Science Lab 1971 =====
+// ===== Separating Mixtures — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const SUB = { sand: { n: "sand", c: "#d7b46a", sol: false }, salt: { n: "salt", c: "#eceff1", sol: true }, water: { n: "water", c: "#81d4fa", liq: true }, iron: { n: "iron filings", c: "#616161", mag: true, sol: false }, sulfur: { n: "sulfur", c: "#fdd835", sol: false }, oil: { n: "oil", c: "#ffcc80", liq: true, oil: true }, ink: { n: "black ink", c: "#263238", liq: true, ink: true } };

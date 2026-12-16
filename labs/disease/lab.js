@@ -1,5 +1,5 @@
 "use strict";
-// ===== Disease Spread & Vaccines — Science Lab 1971 =====
+// ===== Disease Spread & Vaccines — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 // simple SIR model (fractions of the population), 1 step = 1 day, people are ill for about 4 days

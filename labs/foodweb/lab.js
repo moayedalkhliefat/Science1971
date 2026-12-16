@@ -1,5 +1,5 @@
 "use strict";
-// ===== Food Chains & Webs — Science Lab 1971 =====
+// ===== Food Chains & Webs — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const ORG = {

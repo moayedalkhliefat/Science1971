@@ -1,5 +1,5 @@
 "use strict";
-// ===== Classification & Dichotomous Keys — Science Lab 1971 =====
+// ===== Classification & Dichotomous Keys — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 // ---- Level 1: dichotomous key ----

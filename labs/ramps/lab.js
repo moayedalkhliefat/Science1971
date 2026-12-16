@@ -1,5 +1,5 @@
 "use strict";
-// ===== Ramps & Friction — Science Lab 1971 =====
+// ===== Ramps & Friction — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const SURF = { ice: { n: "Ice", mu: 0.05, c: "#e1f5fe" }, wood: { n: "Wood", mu: 0.3, c: "#d7a86e" }, rubber: { n: "Rubber", mu: 0.8, c: "#546e7a" } };

@@ -1,5 +1,5 @@
 "use strict";
-// ===== Color Vision — Science Lab 1971 =====
+// ===== Color Vision — Science 1971 =====
 (function () {
 const E = LabEngine, choice = E.choice, T = E.svgText;
 const SET = { white: [1, 1, 1], red: [1, 0, 0], green: [0, 1, 0], blue: [0, 0, 1], yellow: [1, 1, 0], cyan: [0, 1, 1], magenta: [1, 0, 1], none: [1, 1, 1], black: [0, 0, 0] };

@@ -1,5 +1,5 @@
 "use strict";
-// ===== Waves on a String — Science Lab 1971 =====
+// ===== Waves on a String — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const TEN = { low: 2, medium: 4, high: 8 };

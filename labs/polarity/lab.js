@@ -1,5 +1,5 @@
 "use strict";
-// ===== Molecule Polarity — Science Lab 1971 =====
+// ===== Molecule Polarity — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const r2 = x => Math.round(x * 100) / 100, rad = d => d * Math.PI / 180;

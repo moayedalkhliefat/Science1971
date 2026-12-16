@@ -1,5 +1,5 @@
 "use strict";
-// ===== Reactants, Products & Leftovers — Science Lab 1971 =====
+// ===== Reactants, Products & Leftovers — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const RX = {

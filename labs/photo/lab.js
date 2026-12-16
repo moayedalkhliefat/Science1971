@@ -1,5 +1,5 @@
 "use strict";
-// ===== Photosynthesis — Science Lab 1971 =====
+// ===== Photosynthesis — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const DIST = [10, 20, 30, 40, 50], COL = { white: [1, "#fffde7", "White"], red: [0.9, "#ef5350", "Red"], blue: [1, "#42a5f5", "Blue"], green: [0.15, "#66bb6a", "Green"] };

@@ -1,5 +1,5 @@
 "use strict";
-// ===== Density & Buoyancy — Science Lab 1971 =====
+// ===== Density & Buoyancy — Science 1971 =====
 (function () {
 const E = LabEngine, esc = E.esc, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const LIQ = { water: { n: "Water", d: 1.0, c: "#4fa3e0" }, oil: { n: "Cooking oil", d: 0.9, c: "#e8c547" }, salt: { n: "Salt water", d: 1.2, c: "#6fc3c9" }, honey: { n: "Honey", d: 1.4, c: "#d98e1f" } };

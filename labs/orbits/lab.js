@@ -1,5 +1,5 @@
 "use strict";
-// ===== Gravity & Orbits — Science Lab 1971 =====
+// ===== Gravity & Orbits — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const K = 2 * Math.PI / 30; // km/s → AU/yr (so 30 km/s at 1 AU around 1 Sun = circular)

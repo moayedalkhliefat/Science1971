@@ -1,5 +1,5 @@
 "use strict";
-// ===== Blood Groups & Transfusion — Science Lab 1971 =====
+// ===== Blood Groups & Transfusion — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const TYPES = ["A+", "A−", "B+", "B−", "AB+", "AB−", "O+", "O−"];

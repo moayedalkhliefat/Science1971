@@ -1,5 +1,5 @@
 "use strict";
-// ===== Projectile Motion — Science Lab 1971 =====
+// ===== Projectile Motion — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const g = 10;

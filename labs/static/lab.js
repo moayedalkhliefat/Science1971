@@ -1,5 +1,5 @@
 "use strict";
-// ===== Static Electricity — Science Lab 1971 =====
+// ===== Static Electricity — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const qOf = r => -2 * r;

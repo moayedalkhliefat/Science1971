@@ -1,5 +1,5 @@
 "use strict";
-// ===== Polymers — Science Lab 1971 =====
+// ===== Polymers — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const ADD = {

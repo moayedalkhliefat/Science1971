@@ -1,5 +1,5 @@
 "use strict";
-// ===== Breathing & Lung Volume — Science Lab 1971 =====
+// ===== Breathing & Lung Volume — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const r1 = x => Math.round(x * 10) / 10, r2 = x => Math.round(x * 100) / 100;

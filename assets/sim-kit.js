@@ -1,4 +1,4 @@
-// Science Lab 1971 — Simulation toolkit (extends LabEngine)
+// Science 1971 — Simulation toolkit (extends LabEngine)
 //   E.simTask(q, cfg)      lab challenge: student changes the simulation until the goal is reached, then Check
 //   E.exploreSim(cfg)      returns an explore(lvl, done) step with goals
 //   E.numTask(q)           diagram task: read the picture, type numbers

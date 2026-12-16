@@ -1,5 +1,5 @@
 "use strict";
-// ===== Electric Circuits — Science Lab 1971 =====
+// ===== Electric Circuits — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const RB = 3; // ohms per bulb

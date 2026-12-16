@@ -1,5 +1,5 @@
 "use strict";
-// ===== Heart & Circulation — Science Lab 1971 =====
+// ===== Heart & Circulation — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const PART = { vc: "Vena cava", ra: "Right atrium", rv: "Right ventricle", pa: "Pulmonary artery", lungs: "Lungs", pv: "Pulmonary vein", la: "Left atrium", lv: "Left ventricle", ao: "Aorta", body: "Body" };

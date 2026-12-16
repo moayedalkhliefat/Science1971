@@ -1,5 +1,5 @@
 "use strict";
-// ===== Physical vs Chemical Change — Science Lab 1971 =====
+// ===== Physical vs Chemical Change — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const SIGN = { gas: "🫧 Gas / bubbles", colour: "🎨 Colour change", hot: "🔥 Gets hotter", cold: "❄️ Gets colder", solid: "⬇️ Solid forms (precipitate)", light: "💡 Light given off" };

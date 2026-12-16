@@ -1,5 +1,5 @@
 "use strict";
-// ===== The Mole & Avogadro — Science Lab 1971 =====
+// ===== The Mole & Avogadro — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const NA = 6.02e23, VM = 24;

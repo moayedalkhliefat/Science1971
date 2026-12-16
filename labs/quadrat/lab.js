@@ -1,5 +1,5 @@
 "use strict";
-// ===== Quadrat Sampling & Biodiversity — Science Lab 1971 =====
+// ===== Quadrat Sampling & Biodiversity — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const hsh = (x, y, k) => { let h = (x * 374761393 + y * 668265263 + k * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };

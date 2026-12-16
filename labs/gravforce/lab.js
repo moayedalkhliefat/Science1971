@@ -1,5 +1,5 @@
 "use strict";
-// ===== Gravity Force Lab — Science Lab 1971 =====
+// ===== Gravity Force Lab — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const G = 6.674e-11, r2 = x => Math.round(x * 100) / 100, r3s = x => Number(x.toPrecision(3));

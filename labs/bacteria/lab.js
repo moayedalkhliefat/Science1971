@@ -1,5 +1,5 @@
 "use strict";
-// ===== Bacterial Growth & Antibiotics — Science Lab 1971 =====
+// ===== Bacterial Growth & Antibiotics — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const GEN = { 4: Infinity, 25: 1, 37: 0.33, 60: -1 }; // generation time (h); negative = dying

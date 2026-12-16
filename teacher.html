@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teacher Dashboard · Science Lab 1971</title>
+<title>Teacher Dashboard · Science 1971</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/dash.css">
@@ -18,7 +18,7 @@
 <body class="dash">
 <div class="dash-shell">
 <nav class="rail">
-  <a class="lg" href="teacher.html" title="Science Lab 1971">🧪</a>
+  <a class="lg" href="teacher.html" title="Science 1971">🧪</a>
   <button class="tab ri active" data-tab="students">🧑‍🎓<small>Students</small></button>
   <button class="tab ri" data-tab="results">📊<small>Results</small></button>
   <button class="tab ri" data-tab="charts">📈<small>Charts</small></button>
@@ -26,6 +26,7 @@
   <button class="tab ri" data-tab="labs">🔬<small>Preview</small></button>
   <div class="spacer"></div>
   <a class="ri hidden" id="admin-link" href="admin.html">👑<small>Admin</small></a>
+  <a class="ri" href="about.html">ℹ️<small>About</small></a>
   <button class="ri" onclick="S1971.changePasswordDialog()">🔑<small>Password</small></button>
   <button class="ri" onclick="S1971.logout()">🚪<small>Log out</small></button>
 </nav>
@@ -557,7 +558,7 @@ const chName = () => (CHARTS.find(c => c.k === CH_CUR).t.replace(/[^\w &]+/g, ""
 document.getElementById("ch-png").onclick = () => chartPng(d => { const a = document.createElement("a"); a.href = d; a.download = `Science_Lab_1971_${chName()}.png`; document.body.appendChild(a); a.click(); a.remove(); });
 document.getElementById("ch-print").onclick = () => chartPng(d => {
   const f = document.createElement("iframe"); f.style.cssText = "position:fixed;width:0;height:0;border:0;right:0;bottom:0"; document.body.appendChild(f);
-  const doc = f.contentDocument; doc.open(); doc.write(`<html><head><title>Science Lab 1971</title><style>@page{size:landscape;margin:12mm}body{margin:0;text-align:center}img{max-width:100%;max-height:95vh}</style></head><body><img src="${d}"></body></html>`); doc.close();
+  const doc = f.contentDocument; doc.open(); doc.write(`<html><head><title>Science 1971</title><style>@page{size:landscape;margin:12mm}body{margin:0;text-align:center}img{max-width:100%;max-height:95vh}</style></head><body><img src="${d}"></body></html>`); doc.close();
   f.contentWindow.onload = null; setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 1500); }, 300);
 });
 

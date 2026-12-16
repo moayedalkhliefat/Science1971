@@ -1,5 +1,5 @@
 "use strict";
-// ===== Membrane Transport — Science Lab 1971 =====
+// ===== Membrane Transport — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const CX = 330, CY = 228, RX = 205, RY = 150;

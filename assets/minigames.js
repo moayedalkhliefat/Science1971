@@ -1,5 +1,5 @@
 "use strict";
-// ===== Science Lab 1971 — game break (after task 4 in every lab) =====
+// ===== Science 1971 — game break (after task 4 in every lab) =====
 // 3 random games from a pool of 7; the student picks one. The game ends after 1 minute or 10 points
 // (whichever comes first) or when the student presses Skip. Game points and time never count in the lab.
 (function () {

@@ -1,5 +1,5 @@
 "use strict";
-// ===== Solar Panels & Renewable Energy — Science Lab 1971 =====
+// ===== Solar Panels & Renewable Energy — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const TYPE = { mono: ["monocrystalline", 0.22], poly: ["polycrystalline", 0.17], thin: ["thin-film", 0.08] }, CLOUD = { clear: ["clear sky", 1], thin: ["thin cloud", 0.6], over: ["overcast", 0.2] };

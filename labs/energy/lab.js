@@ -1,5 +1,5 @@
 "use strict";
-// ===== Energy Skate Park — Science Lab 1971 =====
+// ===== Energy Skate Park — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const g = 10;

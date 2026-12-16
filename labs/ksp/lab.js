@@ -1,5 +1,5 @@
 "use strict";
-// ===== Salts & Solubility (Ksp) — Science Lab 1971 =====
+// ===== Salts & Solubility (Ksp) — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const SALT = {

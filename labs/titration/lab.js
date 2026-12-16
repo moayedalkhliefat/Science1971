@@ -1,5 +1,5 @@
 "use strict";
-// ===== Acid–Base Titration — Science Lab 1971 =====
+// ===== Acid–Base Titration — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const IND = { phenol: "Phenolphthalein", methyl: "Methyl orange", universal: "Universal indicator" };

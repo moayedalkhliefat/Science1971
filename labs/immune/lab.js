@@ -1,5 +1,5 @@
 "use strict";
-// ===== Immune System & Antibodies — Science Lab 1971 =====
+// ===== Immune System & Antibodies — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const PATH = { measles: { name: "Measles virus", short: "measles", g: 2, virus: true, col: "#e53935", ag: "tri" }, fluA: { name: "Flu A virus", short: "flu A", g: 2, virus: true, col: "#8e24aa", ag: "sq" }, fluB: { name: "Flu B virus (new strain)", short: "flu B", g: 2, virus: true, col: "#3949ab", ag: "zig" }, strep: { name: "Streptococcus bacteria", short: "Strep", g: 2.5, virus: false, col: "#2e7d32", ag: "round" } };

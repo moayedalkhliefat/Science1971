@@ -1,5 +1,5 @@
 "use strict";
-// ===== Periodic Table Trends — Science Lab 1971 =====
+// ===== Periodic Table Trends — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const GROUPS = [1, 2, 13, 14, 15, 16, 17, 18];

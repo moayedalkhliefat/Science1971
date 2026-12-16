@@ -1,5 +1,5 @@
 "use strict";
-// ===== Rusting & Corrosion — Science Lab 1971 =====
+// ===== Rusting & Corrosion — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const ENV = { dry: { name: "dry air (calcium chloride)", base: 0, water: false, o2: true }, boiled: { name: "boiled water under oil", base: 0, water: true, o2: false }, tap: { name: "tap water + air", base: 10, water: true, o2: true }, salt: { name: "salt water + air", base: 25, water: true, o2: true } };

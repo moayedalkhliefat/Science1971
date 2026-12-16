@@ -1,5 +1,5 @@
 "use strict";
-// ===== Exothermic & Endothermic Reactions — Science Lab 1971 =====
+// ===== Exothermic & Endothermic Reactions — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 // k = temperature change (°C) per unit in 50 mL of water

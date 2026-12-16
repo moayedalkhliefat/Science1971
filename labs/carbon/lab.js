@@ -1,5 +1,5 @@
 "use strict";
-// ===== Carbon Cycle — Science Lab 1971 =====
+// ===== Carbon Cycle — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const P0 = 415, GT = 2.12, DEF = { none: 0, some: 1.5, heavy: 4 }, r1 = x => Math.round(x * 10) / 10, r2 = x => Math.round(x * 100) / 100;

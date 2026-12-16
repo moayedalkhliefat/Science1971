@@ -8,7 +8,7 @@ html = f'''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · Science Lab 1971</title>
+<title>{title} · Science 1971</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>{emoji}</text></svg>">
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/lab.css">
@@ -16,7 +16,7 @@ html = f'''<!DOCTYPE html>
 <body class="{theme}">
 <div class="wrap">
   <div class="topbar">
-    <a class="brand" id="home-link" href="../../index.html"><span class="logo">{emoji}</span><b>Science Lab 1971</b></a>
+    <a class="brand" id="home-link" href="../../index.html"><span class="logo">{emoji}</span><b>Science 1971</b></a>
     <div class="row gap"><span class="pill" id="lvl-pill"></span><a class="btn sm ghost" id="back-btn" href="../../index.html">⬅ Back</a></div>
   </div>
   <div id="banner"></div>

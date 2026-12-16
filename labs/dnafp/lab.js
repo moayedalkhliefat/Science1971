@@ -1,5 +1,5 @@
 "use strict";
-// ===== DNA Fingerprinting (gel electrophoresis) — Science Lab 1971 =====
+// ===== DNA Fingerprinting (gel electrophoresis) — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const PROF = { A: [300, 800, 1500], B: [250, 700, 2000], C: [300, 900, 1500], D: [400, 900, 1200] }, CRIME = "C";

@@ -1,5 +1,5 @@
 "use strict";
-// ===== Pendulum Lab — Science Lab 1971 =====
+// ===== Pendulum Lab — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 const PL = { earth: { n: "Earth", g: 9.8, i: "🌍" }, moon: { n: "Moon", g: 1.6, i: "🌕" }, mars: { n: "Mars", g: 3.7, i: "🔴" }, jupiter: { n: "Jupiter", g: 24.8, i: "🟠" } };

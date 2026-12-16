@@ -1,5 +1,5 @@
 "use strict";
-// ===== Conservation of Mass — Science Lab 1971 =====
+// ===== Conservation of Mass — Science 1971 =====
 (function () {
 const E = LabEngine, fmt = E.fmt, choice = E.choice, T = E.svgText;
 // d = change in mass per gram of solid when the container is OPEN (gas leaves: −, oxygen joins: +)
