@@ -29,6 +29,14 @@
   .lg-btn:hover{background:#172f70}.lg-btn:disabled{opacity:.6;cursor:default}
   .lg-help{color:#64748b;font-size:.88rem;margin:16px 0 0;text-align:center;line-height:1.45}.lg-help b{color:#1e3a8a}
   .lg-foot{position:absolute;bottom:26px;left:clamp(28px,6.5vw,90px);color:#94a3b8;font-size:.8rem}
+  .lg-form select{margin-top:7px;border:1.5px solid #e2e8f0;border-radius:10px;padding:13px 14px;font:400 1rem 'Inter',system-ui,sans-serif;background:#fff;color:#0f172a;cursor:pointer}
+  .lg-form select:focus{border-color:#1e3a8a;box-shadow:0 0 0 3px rgba(30,58,138,.12)}
+  .lg-link{border:0;background:none;padding:0;font:600 .9rem 'Inter',system-ui,sans-serif;color:#1e3a8a;cursor:pointer;text-decoration:underline}
+  .subj-pick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:7px}
+  .subj-pick label{margin:0;display:flex;align-items:center;gap:8px;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-weight:600;cursor:pointer;color:#334155}
+  .subj-pick input{width:auto;margin:0;accent-color:#1e3a8a}
+  .subj-pick label:has(input:checked){border-color:#1e3a8a;background:#eef2ff;color:#1e3a8a}
+  .su-note{background:#eef2ff;color:#1e3a8a;border-radius:10px;padding:12px 14px;font-size:.9rem;margin:0 0 18px;line-height:1.45}
   .lg-about{position:absolute;top:44px;right:clamp(28px,6.5vw,90px);font-weight:600;font-size:.92rem;color:#1e3a8a;text-decoration:none;padding:8px 14px;border:1.5px solid #e2e8f0;border-radius:10px}
   .lg-about:hover{background:#f1f5f9}
   .lg-panel{position:relative;margin:18px;border-radius:26px;color:#fff;overflow:hidden;padding:56px clamp(30px,4.7vw,64px);display:flex;flex-direction:column;justify-content:center;
@@ -60,10 +68,34 @@
     </div>
     <form id="login-form" autocomplete="off">
       <label id="school-row"><span>School</span><div id="school-pick" style="margin-top:7px"></div></label>
+      <label id="subj-row"><span>Subject</span><select id="subj" required>
+        <option value="">Choose your subject…</option>
+        <option value="Biology">🧬 Biology</option><option value="Chemistry">🧪 Chemistry</option>
+        <option value="Physics">🚀 Physics</option><option value="Science">🔬 Science</option></select></label>
       <label><span id="l1">First name</span><input id="f1" required></label>
       <label><span id="l2">School ID</span><input id="f2" required></label>
       <button class="lg-btn" id="login-btn" type="submit">Enter the Lab →</button>
       <p class="lg-help" id="hint"></p>
+      <p class="lg-help hidden" id="signup-link">New teacher? <button type="button" class="lg-link" id="go-signup">Create a teacher account</button></p>
+    </form>
+
+    <!-- teacher sign-up (approved by the admin) -->
+    <form id="signup-form" class="hidden" autocomplete="off">
+      <p class="su-note">After you sign up, the admin checks your account. You can log in once it is approved.</p>
+      <label><span>Full name</span><input id="su-name" placeholder="e.g. Ms. Sara Ali" required maxlength="80"></label>
+      <label><span>School</span><div id="su-school" style="margin-top:7px"></div></label>
+      <label style="margin-bottom:18px"><span>What do you teach? <span style="color:#94a3b8;font-weight:500">(choose one or more)</span></span>
+        <div class="subj-pick">
+          <label><input type="checkbox" name="su-subj" value="Biology">🧬 Biology</label>
+          <label><input type="checkbox" name="su-subj" value="Chemistry">🧪 Chemistry</label>
+          <label><input type="checkbox" name="su-subj" value="Physics">🚀 Physics</label>
+          <label><input type="checkbox" name="su-subj" value="Science">🔬 Science <span style="color:#94a3b8;font-weight:500;font-size:.8rem">(all labs)</span></label>
+        </div></label>
+      <label><span>Username</span><input id="su-user" placeholder="3–30 letters or numbers, no spaces" required autocomplete="username"></label>
+      <label><span>Password</span><input id="su-pass" type="password" placeholder="6+ characters" required autocomplete="new-password"></label>
+      <label><span>Repeat password</span><input id="su-pass2" type="password" required autocomplete="new-password"></label>
+      <button class="lg-btn" id="su-btn" type="submit">Create my account →</button>
+      <p class="lg-help">Already have an account? <button type="button" class="lg-link" id="go-login">Log in</button></p>
     </form>
   </div>
   <div class="lg-foot">Built by Mr. Moayed Alkhliefat · Biology &amp; Science Teacher · ATS-AQB</div>
@@ -95,7 +127,7 @@
 
 const ROLES = {
   student: { l1: "First name", p1: "e.g. Ahmed", l2: "School ID", p2: "e.g. 10045", t2: "text", mode: "numeric",
-             hint: "Choose your school, then write your first name exactly as your teacher has it, and your School ID. <b>Need help?</b> Ask your teacher.", btn: "Enter the Lab →" },
+             hint: "Choose your school and subject, then write your first name exactly as your teacher has it, and your School ID. <b>Need help?</b> Ask your teacher.", btn: "Enter the Lab →" },
   teacher: { l1: "Username", p1: "Your teacher username", l2: "Password", p2: "••••••", t2: "password", mode: "text",
              hint: "Choose your school, then your username and password from the admin.", btn: "Log in →" },
   admin:   { l1: "Username", p1: "Admin username", l2: "Password", p2: "••••••", t2: "password", mode: "text",
@@ -105,6 +137,22 @@ let role = "student";
 let lastSchool = ""; try { lastSchool = localStorage.getItem("s1971.school") || ""; } catch (e) {}
 const school = S1971.schoolPicker(document.getElementById("school-pick"), { value: lastSchool, placeholder: "Search or choose your school" });
 const f1 = document.getElementById("f1"), f2 = document.getElementById("f2"), btn = document.getElementById("login-btn");
+const subj = document.getElementById("subj");
+try { subj.value = localStorage.getItem("s1971.subject") || ""; } catch (e) {}
+
+// ----- teacher sign-up -----
+let suSchool = null;
+function showSignup(on) {
+  document.getElementById("login-form").classList.toggle("hidden", on);
+  document.getElementById("signup-form").classList.toggle("hidden", !on);
+  document.querySelector(".roles").classList.toggle("hidden", on);
+  document.querySelector(".lg-form h1").textContent = on ? "Create a teacher account" : "Welcome back";
+  document.querySelector(".lg-sub").textContent = on ? "Choose your school and what you teach." : "Sign in to continue to your virtual labs.";
+  if (on) {
+    if (!suSchool) suSchool = S1971.schoolPicker(document.getElementById("su-school"), { value: school.get(), placeholder: "Search or choose your school" });
+    document.getElementById("su-name").focus();
+  }
+}
 
 function setRole(r) {
   role = r; const c = ROLES[r];
@@ -114,11 +162,34 @@ function setRole(r) {
   f1.autocomplete = r === "student" ? "off" : "username"; f2.autocomplete = r === "student" ? "off" : "current-password";
   f1.value = ""; f2.value = "";
   document.getElementById("school-row").classList.toggle("hidden", r === "admin");
+  document.getElementById("subj-row").classList.toggle("hidden", r !== "student");
+  document.getElementById("signup-link").classList.toggle("hidden", r !== "teacher");
+  showSignup(false);
   document.getElementById("hint").innerHTML = c.hint;
   btn.textContent = c.btn;
-  (r !== "admin" && !school.get() ? school.input : f1).focus();
+  (r !== "admin" && !school.get() ? school.input : r === "student" && !subj.value ? subj : f1).focus();
 }
 document.querySelectorAll(".role").forEach(b => b.onclick = () => setRole(b.dataset.role));
+document.getElementById("go-signup").onclick = () => showSignup(true);
+document.getElementById("go-login").onclick = () => showSignup(false);
+document.getElementById("signup-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const sc = suSchool.get(), subs = [...document.querySelectorAll('input[name="su-subj"]:checked')].map(x => x.value);
+  const p1 = document.getElementById("su-pass").value, p2 = document.getElementById("su-pass2").value;
+  if (!sc) { S1971.toast("Choose your school from the list first.", "bad"); return suSchool.input.focus(); }
+  if (!subs.length) return S1971.toast("Choose at least one subject you teach.", "bad");
+  if (p1 !== p2) return S1971.toast("The two passwords are different.", "bad");
+  const b = document.getElementById("su-btn"); b.disabled = true;
+  try {
+    const r = await S1971.rpc("teacher_signup", { p_display_name: document.getElementById("su-name").value, p_username: document.getElementById("su-user").value,
+                                                 p_password: p1, p_school: sc, p_subjects: subs });
+    if (!r.ok) return S1971.toast(r.error, "bad");
+    const u = document.getElementById("su-user").value.trim();
+    e.target.reset(); showSignup(false); school.set(sc); f1.value = u;
+    document.getElementById("hint").innerHTML = "✅ <b>Account created.</b> You can log in as soon as the admin approves it.";
+    S1971.toast("Account created ✔ Waiting for the admin's approval.", "good");
+  } catch (err) { S1971.toast(err.message, "bad"); } finally { b.disabled = false; }
+});
 setRole("student");
 // live numbers on the right panel
 try { document.getElementById("lab-count").textContent = (window.S1971_LABS || []).length || 35; } catch (e) {}
@@ -128,14 +199,16 @@ document.getElementById("login-form").addEventListener("submit", async e => {
   e.preventDefault();
   const sc = role === "admin" ? null : school.get();
   if (role !== "admin" && !sc) { S1971.toast("Choose your school from the list first.", "bad"); school.input.focus(); return; }
+  if (role === "student" && !subj.value) { S1971.toast("Choose your subject first.", "bad"); subj.focus(); return; }
   btn.disabled = true;
   try {
     const r = role === "student"
-      ? await S1971.rpc("student_login", { p_first_name: f1.value, p_school_id: f2.value, p_school: sc })
+      ? await S1971.rpc("student_login", { p_first_name: f1.value, p_school_id: f2.value, p_school: sc, p_subject: subj.value })
       : await S1971.rpc("staff_login", { p_username: f1.value, p_password: f2.value, p_school: sc });
     if (!r.ok) { S1971.toast(r.error, "bad"); return; }
     if (role === "admin" && r.role !== "admin") { S1971.toast("This is a teacher account — opening the teacher dashboard.", "good"); }
     if (sc) { try { localStorage.setItem("s1971.school", sc); } catch (e) {} }
+    if (role === "student") { try { localStorage.setItem("s1971.subject", subj.value); } catch (e) {} }
     S1971.setSession(r); location.href = S1971.homeFor(r);
   } catch (err) { S1971.toast(err.message, "bad"); } finally { btn.disabled = false; }
 });

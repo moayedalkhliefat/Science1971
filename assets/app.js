@@ -98,11 +98,11 @@
   function gradeNum(g) { const m = String(g == null ? "" : g).match(/\d+/); return m ? m[0] : ""; }
 
   // Simple modal
-  function modal(html) {
+  function modal(html, opts) {
     const wrap = document.createElement("div");
     wrap.className = "modal-wrap";
     wrap.innerHTML = `<div class="modal card">${html}</div>`;
-    wrap.addEventListener("click", e => { if (e.target === wrap) wrap.remove(); });
+    if (!(opts && opts.locked)) wrap.addEventListener("click", e => { if (e.target === wrap) wrap.remove(); });
     document.body.appendChild(wrap);
     return wrap;
   }

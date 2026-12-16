@@ -35,6 +35,7 @@
   <header class="dash-head">
     <h1 id="page-title">My Students</h1>
     <button class="hpill hidden" id="school-pill" title="Change my school">🏫 <span id="school-name">—</span> ✏️</button>
+    <button class="hpill hidden" id="subj-pill" title="Change the subjects I teach">🎓 <span id="subj-name">—</span> ✏️</button>
     <span class="hpill">👤 <span id="who"></span> · <span class="role-name" id="role-pill"></span></span>
     <span class="row gap" id="head-actions" style="margin-left:auto"><button class="hbtn" id="h-tpl">⬇️ Template</button><button class="hbtn dark" id="h-add">➕ Add students</button></span>
   </header>
@@ -177,8 +178,10 @@ let ME = null, STUDENTS = [], RESULTS = [], PENDING = [];
   renderLabs();
   { const h = location.hash.slice(1); const t = h && document.querySelector(`.tab[data-tab="${h}"]`); if (t) t.click(); }
   restoreBack();
-  showSchool();
+  showSchool(); showSubjects();
   document.getElementById("school-pill").onclick = chooseSchool;
+  document.getElementById("subj-pill").onclick = () => chooseSubjects(false);
+  if (ME.role === "teacher" && !(ME.subjects || []).length) chooseSubjects(true);
   document.getElementById("h-tpl").onclick = () => document.getElementById("tpl-btn").click();
   document.getElementById("h-add").onclick = () => document.getElementById("file").click();
   await Promise.all([loadStudents(), loadResults(), loadClasses()]);
@@ -192,6 +195,42 @@ document.querySelectorAll(".tab[data-tab]").forEach(b => b.onclick = () => {
   document.getElementById("head-actions").classList.toggle("hidden", b.dataset.tab !== "students");
   try { history.replaceState(null, "", "#" + b.dataset.tab); } catch (e) {}
 });
+
+
+// ---------- my subjects (Biology · Chemistry · Physics · Science) ----------
+// labs a teacher works with: Science (or admin) = every lab; otherwise only their subjects
+function TLABS() {
+  const sj = (ME && ME.subjects) || [];
+  if (!ME || ME.role === "admin" || !sj.length || sj.includes("Science")) return window.S1971_LABS;
+  return window.S1971_LABS.filter(l => sj.includes(l.subject));
+}
+function showSubjects() {
+  const p = document.getElementById("subj-pill");
+  if (ME.role === "admin") return p.classList.add("hidden");
+  const sj = ME.subjects || [];
+  p.classList.remove("hidden"); p.classList.toggle("warn", !sj.length);
+  document.getElementById("subj-name").textContent = sj.length ? sj.join(" · ") : "Choose my subjects";
+}
+function chooseSubjects(first) {
+  const sj = ME.subjects || [];
+  const opts = [["Biology", "🧬"], ["Chemistry", "🧪"], ["Physics", "🚀"], ["Science", "🔬"]];
+  const m = S1971.modal(`<h3>🎓 What do you teach?</h3>
+    <p class="muted small">${first ? "Please choose your subjects before you start. " : ""}Students choose a subject when they sign in and see your labs for it. <b>Science</b> shows you every lab.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px">${opts.map(([k, i]) => `
+      <label class="switch-row" style="margin:0;cursor:pointer"><span>${i} <b>${k}</b></span><input type="checkbox" class="sj" value="${k}" ${sj.includes(k) ? "checked" : ""} style="width:auto;margin:0"></label>`).join("")}</div>
+    <div class="row gap end">${first ? "" : `<button class="btn ghost" id="sj-cancel">Cancel</button>`}<button class="btn" id="sj-save">Save</button></div>`, { locked: first });
+  const c = m.querySelector("#sj-cancel"); if (c) c.onclick = () => m.remove();
+  m.querySelector("#sj-save").onclick = async () => {
+    const v = [...m.querySelectorAll(".sj:checked")].map(x => x.value);
+    if (!v.length) return toast("Choose at least one subject.", "bad");
+    try {
+      const r = await rpc("set_teacher_subjects", { p_token: ME.token, p_subjects: v });
+      if (!r.ok) return toast(r.error, "bad");
+      ME.subjects = r.subjects; const ss = S1971.getSession(); if (ss) { ss.subjects = r.subjects; S1971.setSession(ss); }
+      m.remove(); toast("Subjects saved ✔", "good"); showSubjects(); renderLabs(); loadClasses();
+    } catch (e) { toast(e.message, "bad"); }
+  };
+}
 
 // ---------- my school (chosen from the admin's list) ----------
 function showSchool() {
@@ -575,9 +614,9 @@ async function loadClasses() {
   box.innerHTML = classes.map(c => `
     <div class="card">
       <div class="row between"><h3 style="margin:0">🎓 ${c.grade ? "Grade " + esc(c.grade) : "No grade"}${c.section ? " · " + esc(c.section) : ""}</h3><span class="pill student">${c.students} students</span></div>
-      <div class="subj-cols">${window.S1971_SUBJECTS.filter(sb => window.S1971_LABS.some(l => l.subject === sb.key)).map(sb => `<div data-subj="${sb.key}">
+      <div class="subj-cols">${window.S1971_SUBJECTS.filter(sb => TLABS().some(l => l.subject === sb.key)).map(sb => `<div data-subj="${sb.key}">
       <h4 class="subj-head" style="--sc:${sb.color};margin:14px 0 8px">${sb.icon} ${sb.key}</h4>
-      <div class="slots">${window.S1971_LABS.filter(l => l.subject === sb.key).map(l => {
+      <div class="slots">${TLABS().filter(l => l.subject === sb.key).map(l => {
         const on = c.labs.includes(l.id);
         return `<label class="switch-row" data-q="${esc((l.title + " " + l.description).toLowerCase())}"><span>${l.icon} <b>${esc(l.title)}</b><br><span class="muted small">${l.grades.includes("all") ? "Suitable for all grades" : "Suggested for grade " + l.grades.join(", ")}</span></span>
           <input type="checkbox" class="sw" data-g="${esc(c.grade)}" data-s="${esc(c.section)}" data-l="${l.id}" ${on ? "checked" : ""}></label>`;
@@ -596,7 +635,7 @@ async function loadClasses() {
 
 // ---------- labs ----------
 function renderLabs() {
-  document.getElementById("labs").innerHTML = window.S1971_SUBJECTS.filter(sb => window.S1971_LABS.some(l => l.subject === sb.key)).map(sb => `<h2 class="subj-head" data-subj="${sb.key}" style="--sc:${sb.color};grid-column:1/-1">${sb.icon} ${sb.key}</h2>` + window.S1971_LABS.filter(l => l.subject === sb.key).map(l => `
+  document.getElementById("labs").innerHTML = window.S1971_SUBJECTS.filter(sb => TLABS().some(l => l.subject === sb.key)).map(sb => `<h2 class="subj-head" data-subj="${sb.key}" style="--sc:${sb.color};grid-column:1/-1">${sb.icon} ${sb.key}</h2>` + TLABS().filter(l => l.subject === sb.key).map(l => `
     <div class="lab" data-lab="${l.id}" data-subj="${l.subject}" data-q="${esc((l.title + " " + l.description).toLowerCase())}" style="--lab:${l.color}"><div class="band"></div>
       <div class="icon">${l.icon}</div><h3>${esc(l.title)}</h3>
       <p>${esc(l.description)}<br><span class="small">For grades: ${(l.grades.includes("all") ? "all" : l.grades.join(", "))}</span></p>
@@ -612,7 +651,7 @@ const SUBJ_CUR = {}, subjKey = id => "s1971.subj." + id;
 const subjGet = id => { if (!(id in SUBJ_CUR)) { try { SUBJ_CUR[id] = localStorage.getItem(subjKey(id)) || "all"; } catch (e) { SUBJ_CUR[id] = "all"; } } return SUBJ_CUR[id]; };
 function subjectButtons(barId, boxId) {
   const bar = document.getElementById(barId), box = document.getElementById(boxId);
-  const subjects = window.S1971_SUBJECTS.filter(sb => window.S1971_LABS.some(l => l.subject === sb.key));
+  const subjects = window.S1971_SUBJECTS.filter(sb => TLABS().some(l => l.subject === sb.key));
   let cur = subjGet(boxId); if (cur !== "all" && !subjects.some(sb => sb.key === cur)) cur = "all";
   bar.innerHTML = [`<button type="button" class="tab ${cur === "all" ? "active" : ""}" data-s="all">📚 All</button>`]
     .concat(subjects.map(sb => `<button type="button" class="tab ${cur === sb.key ? "active" : ""}" data-s="${sb.key}">${sb.icon} ${sb.key}</button>`)).join("");

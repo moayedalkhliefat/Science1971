@@ -12,7 +12,7 @@
   <div class="topbar">
     <a class="brand" href="student.html"><span class="logo">🧪</span><b>Science 1971</b></a>
     <div class="row gap">
-      <span class="who" id="who"></span><span class="pill student" id="cls"></span>
+      <span class="who" id="who"></span><span class="pill student" id="cls"></span><span class="pill hidden" id="subj-pill" title="Log out to choose another subject"></span>
       <button class="btn sm orange" onclick="S1971.logout()">Log out</button>
     </div>
   </div>
@@ -58,6 +58,17 @@ const passed = r => pctOf(r) >= PASS - 1e-9;
 
   let mine = [], open = [];
   try { [mine, open] = await Promise.all([rpc("student_my_results", { p_token: ME.token }), rpc("student_assigned_labs", { p_token: ME.token })]); } catch (e) { toast(e.message, "bad"); }
+  // the subject chosen at sign-in: show only that subject (Science = every subject)
+  const SUBJ = ME.subject || "";
+  if (SUBJ) {
+    const sb = window.S1971_SUBJECTS.find(x => x.key === SUBJ), pill = document.getElementById("subj-pill");
+    pill.textContent = `${SUBJ === "Science" ? "🔬" : sb ? sb.icon : "📘"} ${SUBJ}${ME.teacher_name ? " · " + ME.teacher_name : ""}`; pill.classList.remove("hidden");
+  }
+  if (SUBJ && SUBJ !== "Science") {
+    const subjOf = {}; window.S1971_LABS.forEach(l => { subjOf[l.id] = l.subject; l.levels.forEach(v => subjOf[v.id] = l.subject); });
+    open = open.filter(id => subjOf[id] === SUBJ);
+    mine = mine.filter(r => subjOf[r.lab_id] === SUBJ);
+  }
   const best = {};
   mine.forEach(r => { best[r.lab_id] = Math.max(best[r.lab_id] || 0, pctOf(r)); });
   const isPass = id => (best[id] || 0) >= PASS - 1e-9;
@@ -66,7 +77,7 @@ const passed = r => pctOf(r) >= PASS - 1e-9;
   const labs = window.S1971_LABS.filter(l => open.includes(l.id));
   const subjects = window.S1971_SUBJECTS.filter(s => labs.some(l => l.subject === s.key));
   const box = document.getElementById("labs"), tabs = document.getElementById("subj-tabs");
-  if (!labs.length) { box.innerHTML = `<div class="card empty">Your teacher has not opened any labs for your class yet. Check back soon! 🚀</div>`; }
+  if (!labs.length) { box.innerHTML = `<div class="card empty">Your ${SUBJ && SUBJ !== "Science" ? esc(SUBJ) + " " : ""}teacher has not opened any labs for your class yet. Check back soon! 🚀</div>`; }
   let cur = "all";
   const labCard = l => `
     <div class="lab" style="--lab:${l.color}"><div class="band"></div>
@@ -100,7 +111,7 @@ const passed = r => pctOf(r) >= PASS - 1e-9;
 
   // ----- certificates -----
   const certs = [];
-  window.S1971_LABS.forEach(l => {
+  window.S1971_LABS.filter(l => !SUBJ || SUBJ === "Science" || l.subject === SUBJ).forEach(l => {
     l.levels.forEach((v, i) => { if (isPass(v.id)) certs.push({ title: `${l.title} — ${v.name}`, icon: l.icon, url: `certificate.html?lab=${l.id}&level=${v.n}`, score: Math.floor(best[v.id]), big: false, subject: l.subject, level: String(i + 1) }); });
     if (l.levels.every(v => isPass(v.id))) certs.push({ title: `${l.title} — Lab completed (all levels)`, icon: "🏆", url: `certificate.html?lab=${l.id}&level=all`, big: true, subject: l.subject, level: "all" });
   });

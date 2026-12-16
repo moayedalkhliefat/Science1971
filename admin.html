@@ -46,12 +46,18 @@
           <label>Username (no spaces)<input id="t-user" placeholder="e.g. Sara" required></label>
           <label>Password (6+ characters)<input id="t-pass" required></label>
           <label><span>School</span><div id="t-school" style="margin-top:7px"></div></label>
+          <label><span>Subjects <span class="muted small">(one or more · Science = all labs)</span></span>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">
+            <label class="switch-row" style="margin:0"><span>🧬 Biology</span><input type="checkbox" name="t-subj" value="Biology" style="width:auto;margin:0"></label>
+            <label class="switch-row" style="margin:0"><span>🧪 Chemistry</span><input type="checkbox" name="t-subj" value="Chemistry" style="width:auto;margin:0"></label>
+            <label class="switch-row" style="margin:0"><span>🚀 Physics</span><input type="checkbox" name="t-subj" value="Physics" style="width:auto;margin:0"></label>
+            <label class="switch-row" style="margin:0"><span>🔬 Science</span><input type="checkbox" name="t-subj" value="Science" style="width:auto;margin:0"></label></div></label>
           <p class="muted small" style="margin:-4px 0 12px">School missing? Add it in <a href="#" id="go-schools">🏛️ Schools</a> first.</p>
           <button class="btn green" type="submit" style="width:100%">Create teacher account</button>
         </form>
       </div>
       <div class="panel">
-        <div class="panel-h"><b>🧑‍🏫 Teachers</b></div>
+        <div class="panel-h"><b>🧑‍🏫 Teachers</b><span class="hpill warn hidden" id="pending-pill"></span></div>
         <div class="table-wrap" style="max-height:560px"><table id="t-table"></table></div>
       </div>
     </section>
@@ -147,6 +153,23 @@ function changeTeacherSchool(id, name, cur) {
   };
 }
 
+// change a teacher's subjects
+function changeTeacherSubjects(id, name, cur) {
+  const opts = [["Biology", "🧬"], ["Chemistry", "🧪"], ["Physics", "🚀"], ["Science", "🔬"]];
+  const m = S1971.modal(`<h3>🎓 Subjects for ${esc(name)}</h3><p class="muted small">Science = every lab.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 16px">${opts.map(([k, i]) => `
+      <label class="switch-row" style="margin:0;cursor:pointer"><span>${i} <b>${k}</b></span><input type="checkbox" class="sj" value="${k}" ${cur.includes(k) ? "checked" : ""} style="width:auto;margin:0"></label>`).join("")}</div>
+    <div class="row gap end"><button class="btn ghost" id="sj-cancel">Cancel</button><button class="btn" id="sj-save">Save</button></div>`);
+  m.querySelector("#sj-cancel").onclick = () => m.remove();
+  m.querySelector("#sj-save").onclick = async () => {
+    const v = [...m.querySelectorAll(".sj:checked")].map(x => x.value);
+    if (!v.length) return toast("Choose at least one subject.", "bad");
+    try { const r = await rpc("set_teacher_subjects", { p_token: ME.token, p_subjects: v, p_teacher_id: id }); if (!r.ok) return toast(r.error, "bad");
+      m.remove(); toast("Subjects saved ✔", "good"); load(); }
+    catch (e) { toast(e.message, "bad"); }
+  };
+}
+
 async function load() {
   try {
     const [teachers, students] = await Promise.all([
@@ -154,14 +177,22 @@ async function load() {
       rpc("teacher_list_students", { p_token: ME.token })
     ]);
     document.getElementById("s-teachers").textContent = teachers.length;
-    document.getElementById("s-students").textContent = students.length;
+    document.getElementById("s-students").textContent = new Set(students.map(x => x.school_id)).size;
+    const waiting = teachers.filter(x => !x.approved).length, pp = document.getElementById("pending-pill");
+    pp.textContent = `⏳ ${waiting} waiting for approval`; pp.classList.toggle("hidden", !waiting);
     const t = document.getElementById("t-table");
     if (!teachers.length) { t.innerHTML = `<tr><td class="empty">No teachers yet — add the first one 👈</td></tr>`; return; }
-    t.innerHTML = `<tr><th>Name</th><th>Username</th><th>School</th><th>Students</th><th>Added</th><th>Actions</th></tr>` + teachers.map(x => `
-      <tr><td><b>${esc(x.display_name)}</b></td><td>${esc(x.username)}</td><td><button class="hpill" title="Change school" data-sch="${esc(x.id)}" data-name="${esc(x.display_name)}" data-cur="${esc(x.school || "")}">🏫 ${esc(x.school || "Choose…")} ✏️</button></td><td>${x.student_count}/30</td><td>${fmtDate(x.created_at)}</td>
+    t.innerHTML = `<tr><th>Name</th><th>Username</th><th>Subjects</th><th>School</th><th>Students</th><th>Added</th><th>Actions</th></tr>` + teachers.map(x => `
+      <tr${x.approved ? "" : ` style="background:#fffbeb"`}><td><b>${esc(x.display_name)}</b>${x.approved ? "" : `<div class="row gap" style="margin-top:6px;flex-wrap:nowrap"><span class="hpill warn" style="padding:4px 10px;font-size:.78rem">⏳ Waiting</span><button class="btn sm green" title="Approve this teacher" data-ok="${esc(x.id)}" data-name="${esc(x.display_name)}">✅ Approve</button></div>`}</td><td>${esc(x.username)}</td>
+      <td><button class="hpill" title="Change subjects" data-sub="${esc(x.id)}" data-name="${esc(x.display_name)}" data-cur="${esc((x.subjects || []).join(","))}">🎓 ${esc((x.subjects || []).join(" · ") || "Choose…")} ✏️</button></td><td><button class="hpill" title="Change school" data-sch="${esc(x.id)}" data-name="${esc(x.display_name)}" data-cur="${esc(x.school || "")}">🏫 ${esc(x.school || "Choose…")} ✏️</button></td><td>${x.student_count}/30</td><td>${fmtDate(x.created_at)}</td>
       <td><div class="row gap" style="flex-wrap:nowrap"><button class="btn sm ghost" title="Reset password" data-reset="${esc(x.id)}" data-name="${esc(x.display_name)}">🔑</button>
           <button class="btn sm red" title="Delete teacher" data-del="${esc(x.id)}" data-name="${esc(x.display_name)}" data-n="${x.student_count}">🗑️</button></div></td></tr>`).join("");
     t.querySelectorAll("[data-sch]").forEach(b => b.onclick = () => changeTeacherSchool(b.dataset.sch, b.dataset.name, b.dataset.cur));
+    t.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => changeTeacherSubjects(b.dataset.sub, b.dataset.name, b.dataset.cur.split(",").filter(Boolean)));
+    t.querySelectorAll("[data-ok]").forEach(b => b.onclick = async () => {
+      try { await rpc("admin_approve_teacher", { p_token: ME.token, p_teacher_id: b.dataset.ok }); toast(`${b.dataset.name} can now log in ✔`, "good"); load(); }
+      catch (e) { toast(e.message, "bad"); }
+    });
     t.querySelectorAll("[data-reset]").forEach(b => b.onclick = async () => {
       const p = prompt(`New password for ${b.dataset.name} (6+ characters):`);
       if (!p) return;
@@ -180,11 +211,13 @@ document.getElementById("add-form").addEventListener("submit", async e => {
   e.preventDefault();
   const school = PICK.get();
   if (!school) return toast("Choose the teacher's school from the list.", "bad");
+  if (!document.querySelector('input[name="t-subj"]:checked')) return toast("Choose at least one subject for this teacher.", "bad");
   const btn = e.target.querySelector('button[type="submit"]'); btn.disabled = true;
   try {
     const r = await rpc("admin_create_teacher", {
       p_token: ME.token, p_username: document.getElementById("t-user").value,
-      p_display_name: document.getElementById("t-name").value, p_password: document.getElementById("t-pass").value, p_school: school
+      p_display_name: document.getElementById("t-name").value, p_password: document.getElementById("t-pass").value, p_school: school,
+      p_subjects: [...document.querySelectorAll('input[name="t-subj"]:checked')].map(x => x.value)
     });
     if (!r.ok) return toast(r.error, "bad");
     toast("Teacher account created ✔", "good");
