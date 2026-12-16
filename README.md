@@ -1,6 +1,6 @@
 # 🧪 Science 1971 — Virtual Science Lab
 
-Built by **Mr. Moayed Alkhliefat**, Science Teacher, ATS-AQB.
+Built by **Mr. Moayed Alkhliefat**, Biology & Science Teacher, ATS-AQB.
 
 Live site: https://moayedalkhliefat.github.io/science1971/
 
