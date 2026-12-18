@@ -208,6 +208,7 @@ function setRole(r) {
   f1.value = ""; f2.value = "";
   document.getElementById("school-row").classList.toggle("hidden", r === "admin");
   document.getElementById("subj-row").classList.toggle("hidden", r !== "student");
+  subj.required = r === "student";   // a hidden required box silently blocks the Teacher/Admin log in
   document.getElementById("signup-link").classList.toggle("hidden", r !== "teacher");
   showSignup(false);
   document.getElementById("hint").innerHTML = c.hint;
