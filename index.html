@@ -136,7 +136,7 @@
 
     <!-- teacher sign-up (approved by the admin) -->
     <form id="signup-form" class="hidden" autocomplete="off">
-      <p class="su-note">After you sign up, the admin checks your account. You can log in once it is approved.</p>
+      <p class="su-note">After you sign up, the admin checks your account. We will email you as soon as it is approved.</p>
       <label><span>Full name</span><input id="su-name" placeholder="e.g. Ms. Sara Ali" required maxlength="80"></label>
       <label><span>School</span><div id="su-school" style="margin-top:7px"></div></label>
       <label style="margin-bottom:18px"><span>What do you teach? <span style="color:#94a3b8;font-weight:500">(choose one or more)</span></span>
@@ -146,6 +146,7 @@
           <label><input type="checkbox" name="su-subj" value="Physics">🚀 Physics</label>
           <label><input type="checkbox" name="su-subj" value="Science">🔬 Science <span style="color:#94a3b8;font-weight:500;font-size:.8rem">(all labs)</span></label>
         </div></label>
+      <label><span>Email</span><input id="su-email" type="email" placeholder="e.g. sara.ali@school.ae" required maxlength="254" autocomplete="email"></label>
       <label><span>Username</span><input id="su-user" placeholder="3–30 letters or numbers, no spaces" required autocomplete="username"></label>
       <label><span>Password</span><input id="su-pass" type="password" placeholder="6+ characters" required autocomplete="new-password"></label>
       <label><span>Repeat password</span><input id="su-pass2" type="password" required autocomplete="new-password"></label>
@@ -228,11 +229,12 @@ document.getElementById("signup-form").addEventListener("submit", async e => {
   const b = document.getElementById("su-btn"); b.disabled = true;
   try {
     const r = await S1971.rpc("teacher_signup", { p_display_name: document.getElementById("su-name").value, p_username: document.getElementById("su-user").value,
-                                                 p_password: p1, p_school: sc, p_subjects: subs });
+                                                 p_password: p1, p_school: sc, p_subjects: subs,
+                                                 p_email: document.getElementById("su-email").value });
     if (!r.ok) return S1971.toast(r.error, "bad");
     const u = document.getElementById("su-user").value.trim();
     e.target.reset(); showSignup(false); school.set(sc); f1.value = u;
-    document.getElementById("hint").innerHTML = "✅ <b>Account created.</b> You can log in as soon as the admin approves it.";
+    document.getElementById("hint").innerHTML = "✅ <b>Account created.</b> Check your email — we will write again as soon as the admin approves it.";
     S1971.toast("Account created ✔ Waiting for the admin's approval.", "good");
   } catch (err) { S1971.toast(err.message, "bad"); } finally { b.disabled = false; }
 });
