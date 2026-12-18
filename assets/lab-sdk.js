@@ -1,6 +1,6 @@
 // Science1971 Lab SDK — include in any lab page AFTER config.js, app.js and labs/catalog.js
 //   await S1971Lab.init("digestive")   -> reads ?level=N, checks login + level lock
-//   S1971Lab.mode     -> "student" (results saved) | "preview" (teacher/admin) | "guest" (not logged in)
+//   S1971Lab.mode     -> "student" (results saved) | "preview" (teacher/admin) | "guest" (not logged in) | "demo" (sign-in page demo)
 //   S1971Lab.locked   -> null, or the previous level that must be passed first
 //   await S1971Lab.submit(score, maxScore, details) -> { saved: true/false, message }
 (function () {
@@ -16,6 +16,12 @@
       if (this.level > lab.levels.length) this.level = 1;
       this.levelInfo = lab.levels[this.level - 1];
       this.nextLevel = lab.levels[this.level] || null;
+
+      // sign-in page: ?peek=1 shows only the live simulation, ?demo=1 plays 1 free task (Level 1, nothing saved)
+      if (params.get("peek") === "1" || params.get("demo") === "1") {
+        this.level = 1; this.levelInfo = lab.levels[0]; this.nextLevel = lab.levels[1] || null;
+        this.mode = "demo"; return this;
+      }
 
       const s = S1971.getSession();
       if (!s || !s.token) { this.mode = "guest"; return this; }
@@ -46,6 +52,7 @@
       const root = S1971.root();
       if (this.mode === "student") return root + "student.html";
       if (this.mode === "preview") return root + "teacher.html";
+      if (this.mode === "demo") return root + "index.html#today";
       return root + "index.html";
     },
 
@@ -55,6 +62,7 @@
     },
 
     async submit(score, maxScore, details) {
+      if (this.mode === "demo") return { saved: false, message: "Free demo — result not saved." };
       if (this.mode === "preview") return { saved: false, message: "Teacher preview — result not saved." };
       if (this.mode !== "student") return { saved: false, message: "Not logged in — result not saved." };
       try {

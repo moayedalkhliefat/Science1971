@@ -20,20 +20,32 @@
   E.start = async function (cfg) {
     E.C = cfg; E.TOTAL = cfg.total || 12;
     E.stage = document.getElementById("stage");
-    document.body.classList.add("lab-fit");
+    const QP = new URLSearchParams(location.search);
+    E.peek = QP.get("peek") === "1"; E.demo = !E.peek && QP.get("demo") === "1";
+    if (!E.peek) document.body.classList.add("lab-fit");
     try { await S1971Lab.init(cfg.labId); }
     catch (e) { E.stage.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+    // sign-in page preview: only the live simulation (Level 1 explore model), no tasks, no score
+    if (E.peek) {
+      document.body.classList.add("peek"); E.noGames = true;
+      if (cfg.explore) cfg.explore(1, () => {});
+      return;
+    }
     document.getElementById("lvl-pill").textContent = S1971Lab.levelInfo.name;
     const home = S1971Lab.homeUrl();
     document.getElementById("back-btn").href = home; document.getElementById("home-link").href = home;
     const ban = document.getElementById("banner");
     if (S1971Lab.mode === "preview") ban.innerHTML = `<div class="banner preview">👁️ Teacher preview — you can try every level. Results are not saved.</div>`;
     if (S1971Lab.mode === "guest") ban.innerHTML = `<div class="banner guest">⚠️ You are not logged in — your score will NOT be saved. <a href="${S1971.root()}index.html">Log in here</a></div>`;
+    if (E.demo) {
+      document.body.classList.add("demo"); E.TOTAL = 1; E.noGames = true;
+      ban.innerHTML = `<div class="banner guest">🎁 Free demo — try 1 lab challenge. <a href="${S1971.root()}index.html">Sign in</a> to do all ${cfg.total || 12} tasks and earn certificates.</div>`;
+    }
     if (cfg.calculator) addCalculator();
     new MutationObserver(() => layout()).observe(E.stage, { childList: true });
     new MutationObserver(() => { if (!E._fitQ) E._fitQ = requestAnimationFrame(() => { E._fitQ = 0; fitTask(); }); }).observe(E.stage, { childList: true, subtree: true });
     window.addEventListener("resize", () => { const g = E.stage.querySelector(".task-grid"); if (g) { g._z = g._cz = 1; g.querySelectorAll(".tg-vis > *, .tg-task > *").forEach(c => { c.style.zoom = ""; }); } fitTask(); });
-    showIntro();
+    if (E.demo) startTasks(); else showIntro();
   };
 
   function showIntro() {
@@ -143,7 +155,7 @@
     const move = G.diff > old ? " Next task will be harder ⬆️" : G.diff < old ? " Next task will be a bit easier ⬇️" : "";
     const box = document.createElement("div");
     box.innerHTML = `<div class="feedback ${cls}">${title}${move}${q.explain || extra ? `<br><span style="font-weight:600">💡 ${extra || ""}${q.explain || ""}</span>` : ""}</div>
-      <div class="actions"><button class="btn green" id="next">${G.qn >= E.TOTAL ? "See my result 🏁" : "Next task ➜"}</button></div>`;
+      <div class="actions"><button class="btn green" id="next">${E.demo ? "Finish ➜" : G.qn >= E.TOTAL ? "See my result 🏁" : "Next task ➜"}</button></div>`;
     E.stage.appendChild(box);
     updateBar();
     const bar = E.stage.querySelector(".bar i"); if (bar) bar.style.width = (100 * G.qn / E.TOTAL) + "%";
@@ -151,7 +163,22 @@
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   };
 
+  // after the free demo task: invite the visitor to sign up / sign in (nothing is saved)
+  function demoDone() {
+    const root = S1971.root(), G = E.G, good = G.score >= 0.999;
+    E.tEnd = Date.now(); clearInterval(E._tick);
+    E.stage.innerHTML = `<div class="demo-done" role="dialog" aria-labelledby="dd-title">
+      <div class="dd-icon">${good ? "✔" : "★"}</div>
+      <h1 id="dd-title">${good ? "Nice work — you finished a demo task!" : "Good try — that was a demo task!"}</h1>
+      <p class="dd-text">That was task 1 of ${E.C.total || 12} in <b>${esc(S1971Lab.lab.title)}</b>. Sign in to do all ${E.C.total || 12} tasks, play the game break and earn certificates.</p>
+      <div class="dd-teach">Teachers: choose which labs each class can do and see every student's score and progress.</div>
+      <a class="dd-main" href="${root}index.html?signup=1">Sign up as a teacher</a>
+      <div class="dd-links"><a href="${root}index.html">Students: sign in</a><a class="dd-soft" href="${root}index.html#today">Keep exploring today's labs</a></div>
+    </div>`;
+  }
+
   async function finish() {
+    if (E.demo) return demoDone();
     const G = E.G, max = Math.max(1, G.answers.length);
     E.tEnd = Date.now(); const timeS = Math.round((E.tEnd - E.t0) / 1000); updateBar();
     const score = Math.round(G.score * 100) / 100, exact = 100 * score / max, pct = Math.floor(exact), passed = exact >= PASS - 1e-9;

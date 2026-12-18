@@ -19,7 +19,7 @@ Excel columns for teachers: **Name, School ID, Grade, Section** (a template can 
 ## Files
 
 ```
-index.html            Login page (students + staff)
+index.html            Login page (students + staff) + "Today's Labs": 6 labs a day (2 per subject, new set at midnight UAE time) with a live preview and a free demo task
 admin.html            Admin panel (teachers)
 teacher.html          Teacher dashboard (students, results, labs preview)
 student.html          Student home (labs + my results)
@@ -35,6 +35,12 @@ labs/atom/            Chemistry: Build an Atom (Grades 9–10, 3 levels)
 ```
 
 Database: Supabase project **Science1971** (tables: staff, students, sessions, results, login_attempts — the setup is saved as migrations inside Supabase).
+
+## Sign-in page demo
+
+- `labs/<name>/index.html?peek=1` shows only the live simulation (used inside the sign-in page).
+- `labs/<name>/index.html?demo=1` plays 1 free task (first lab challenge of Level 1, nothing saved), then invites the visitor to sign up or sign in.
+- `index.html?signup=1` opens the teacher sign-up form.
 
 ## Adding a new lab
 
