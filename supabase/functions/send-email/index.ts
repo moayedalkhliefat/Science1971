@@ -13,7 +13,7 @@ const SITE = "https://science1971.com";
 
 type Staff = {
   id: string; username: string; display_name: string; email: string | null;
-  school: string | null; subjects: string[] | null; approved: boolean; created_at: string; role: string;
+  school: string | null; subjects: string[] | null; approved: boolean; created_at: string; role: string; new_school?: boolean;
 };
 
 const esc = (v: unknown) =>
@@ -58,11 +58,12 @@ function adminMail(t: Staff) {
   const when = new Date(t.created_at).toLocaleString("en-GB", { timeZone: "Asia/Dubai", dateStyle: "medium", timeStyle: "short" });
   const rows = [
     ["Name", t.display_name], ["Username", t.username], ["Email", t.email ?? "—"],
-    ["School", t.school ?? "—"], ["Subjects", (t.subjects ?? []).join(", ") || "—"], ["Signed up", `${when} (UAE time)`],
+    ["School", t.new_school ? `${t.school ?? ""} 🆕 (new school — typed by the teacher)` : (t.school ?? "—")], ["Subjects", (t.subjects ?? []).join(", ") || "—"], ["Signed up", `${when} (UAE time)`],
   ].map(([k, v]) => `<tr><td style="padding:4px 14px 4px 0;color:#475569">${k}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("");
   return page(`<p>Hello Mr. Moayed,</p>
 <p>A new teacher has signed up for Science 1971 and is waiting for your approval:</p>
 <table style="border-collapse:collapse">${rows}</table>
+${t.new_school ? `<p style="background:#fef3c7;padding:10px 12px;border-radius:8px"><b>New school: ${esc(t.school)}</b><br>This school is not in your list yet. It will be added automatically when you approve this teacher. To fix the spelling first, add the correct name in the Schools tab and change the teacher's school.</p>` : ""}
 <p>To approve this teacher, open the <a href="${SITE}/admin.html">Admin page</a>.</p>`);
 }
 

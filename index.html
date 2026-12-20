@@ -139,6 +139,7 @@
       <p class="su-note">After you sign up, the admin checks your account. We will email you as soon as it is approved.</p>
       <label><span>Full name</span><input id="su-name" placeholder="e.g. Ms. Sara Ali" required maxlength="80"></label>
       <label><span>School</span><div id="su-school" style="margin-top:7px"></div></label>
+      <label id="su-other-row" class="hidden"><span>Your school's name</span><input id="su-other" maxlength="120" placeholder="Type the full name of your school"></label>
       <label style="margin-bottom:18px"><span>What do you teach? <span style="color:#94a3b8;font-weight:500">(choose one or more)</span></span>
         <div class="subj-pick">
           <label><input type="checkbox" name="su-subj" value="Biology">🧬 Biology</label>
@@ -195,7 +196,9 @@ function showSignup(on) {
   document.querySelector(".lg-form h1").textContent = on ? "Create a teacher account" : "Welcome back";
   document.querySelector(".lg-sub").textContent = on ? "Choose your school and what you teach." : "Sign in to continue to your virtual labs.";
   if (on) {
-    if (!suSchool) suSchool = S1971.schoolPicker(document.getElementById("su-school"), { value: school.get(), placeholder: "Search or choose your school" });
+    if (!suSchool) suSchool = S1971.schoolPicker(document.getElementById("su-school"), { value: school.get(), placeholder: "Search or choose your school", other: true,
+      onChange: (v, other) => { const row = document.getElementById("su-other-row"), box = document.getElementById("su-other");
+        row.classList.toggle("hidden", !other); box.required = !!other; if (other) setTimeout(() => box.focus(), 50); } });
     document.getElementById("su-name").focus();
   }
 }
@@ -221,19 +224,21 @@ document.getElementById("go-signup").onclick = () => showSignup(true);
 document.getElementById("go-login").onclick = () => showSignup(false);
 document.getElementById("signup-form").addEventListener("submit", async e => {
   e.preventDefault();
-  const sc = suSchool.get(), subs = [...document.querySelectorAll('input[name="su-subj"]:checked')].map(x => x.value);
+  const other = suSchool.isOther(), sc = other ? document.getElementById("su-other").value.trim() : suSchool.get(), subs = [...document.querySelectorAll('input[name="su-subj"]:checked')].map(x => x.value);
   const p1 = document.getElementById("su-pass").value, p2 = document.getElementById("su-pass2").value;
-  if (!sc) { S1971.toast("Choose your school from the list first.", "bad"); return suSchool.input.focus(); }
+  if (!sc) { if (other) { S1971.toast("Type the name of your school.", "bad"); return document.getElementById("su-other").focus(); }
+    S1971.toast("Choose your school from the list, or choose “Other”.", "bad"); return suSchool.input.focus(); }
   if (!subs.length) return S1971.toast("Choose at least one subject you teach.", "bad");
   if (p1 !== p2) return S1971.toast("The two passwords are different.", "bad");
   const b = document.getElementById("su-btn"); b.disabled = true;
   try {
     const r = await S1971.rpc("teacher_signup", { p_display_name: document.getElementById("su-name").value, p_username: document.getElementById("su-user").value,
                                                  p_password: p1, p_school: sc, p_subjects: subs,
-                                                 p_email: document.getElementById("su-email").value });
+                                                 p_email: document.getElementById("su-email").value, p_other: other });
     if (!r.ok) return S1971.toast(r.error, "bad");
     const u = document.getElementById("su-user").value.trim();
-    e.target.reset(); showSignup(false); school.set(sc); f1.value = u;
+    e.target.reset(); suSchool.set(""); document.getElementById("su-other-row").classList.add("hidden"); document.getElementById("su-other").required = false;
+    showSignup(false); if (!other) school.set(sc); f1.value = u;
     document.getElementById("hint").innerHTML = "✅ <b>Account created.</b> Check your email — we will write again as soon as the admin approves it.";
     S1971.toast("Account created ✔ Waiting for the admin's approval.", "good");
   } catch (err) { S1971.toast(err.message, "bad"); } finally { b.disabled = false; }
