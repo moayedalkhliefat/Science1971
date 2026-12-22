@@ -122,11 +122,13 @@
       </div>
       <div class="tabs ch-pick" id="ch-pick" style="margin:14px 0 6px"></div>
       <div class="row between gap" style="margin:8px 0">
-        <div class="row gap"><select class="inline hidden" id="c-student"></select><span class="muted small" id="ch-note"></span></div>
+        <div class="row gap"><select class="inline hidden" id="c-sort">
+          <option value="avg">Sort: highest average</option><option value="low">Sort: lowest average</option><option value="name">Sort: name A–Z</option>
+          <option value="labs">Sort: most labs done</option><option value="time">Sort: most time spent</option></select><span class="muted small" id="ch-note"></span></div>
         <div class="row gap"><button class="btn sm blue" id="ch-png">⬇️ Download image</button><button class="btn sm ghost" id="ch-print">🖨️ Print</button></div>
       </div>
       <div id="ch-box" class="ch-box"></div>
-      <p class="muted small" style="margin-top:6px">When a student tries a lab more than once, the average of all their tries is used. Click a bar or point to see the students.</p>
+      <p class="muted small" style="margin-top:6px">When a student tries a lab more than once, the average of all their tries is used. Point at anything to see more; click it for details.</p>
     </div>
   </section>
 
@@ -443,10 +445,8 @@ document.getElementById("r-export").onclick = () => {
 
 // ---------- charts ----------
 const CH_BLUE = "#257de0", CH_GOOD = "#0aac23", CH_BAD = "#dc3c3d", CH_INK = "#1d1b4b", CH_SUB = "#6b6a8f", CH_GRID = "#e7e7e7", CH_AXIS = "#c2c2c2";
-const CHARTS = [
-  { k: "avg", t: "📊 Class average per lab" }, { k: "prog", t: "📈 Student progress" }, { k: "pf", t: "✅ Passed vs not passed" },
-  { k: "cls", t: "🏫 Sections & grades" }, { k: "week", t: "🗓️ Week by week" }, { k: "time", t: "⏱ Time per lab" }];
-let CH_CUR = "avg", CH_LAST = null;
+const CHARTS = [{ k: "rings", t: "⭕ Score rings" }, { k: "rank", t: "🏅 Student ranking" }, { k: "spread", t: "⚫ Score spread" }];
+let CH_CUR = "rings", CH_LAST = null;
 const cv = id => document.getElementById(id).value;
 function fillChartFilters() {
   if (ME.role === "admin") { fillSelect("c-teacher", "All teachers", RESULTS.map(r => r.teacher_name)); document.getElementById("c-teacher").classList.remove("hidden"); }
@@ -469,7 +469,7 @@ function fillChartLabs() {
 }
 document.getElementById("c-teacher").addEventListener("input", () => { fillChartClasses(); renderCharts(); });
 ["c-subj", "c-level"].forEach(id => document.getElementById(id).addEventListener("input", () => { fillChartLabs(); renderCharts(); }));
-["c-grade", "c-section", "c-lab", "c-pass", "c-student"].forEach(id => document.getElementById(id).addEventListener("input", renderCharts));
+["c-grade", "c-section", "c-lab", "c-pass", "c-sort"].forEach(id => document.getElementById(id).addEventListener("input", renderCharts));
 function chartResults() {
   const tc = cv("c-teacher"), g = cv("c-grade"), s = cv("c-section"), l = cv("c-lab"), sj = cv("c-subj"), lv = +cv("c-level"), ps = cv("c-pass");
   return RESULTS.filter(r => { const i = labInfo(r), ok = pct(r) >= S1971_CONFIG.PASS_MARK;
@@ -488,40 +488,6 @@ function studentLab(list) {
 }
 function groupBy(arr, f) { const m = new Map(); arr.forEach(x => { const k = f(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); }); return m; }
 const svgT = (x, y, txt, o = {}) => `<text x="${x}" y="${y}" font-family="Nunito,system-ui,sans-serif" font-size="${o.s || 13}" font-weight="${o.w || 600}" fill="${o.c || CH_INK}" text-anchor="${o.a || "start"}">${esc(String(txt))}</text>`;
-// horizontal bars: rows [{label, value, text, tip, detail, segs?:[{v,c}]}]
-function hbars(title, rows, o) {
-  const W = 1000, L = 300, R = 70, top = 70, rh = 34, H = top + rows.length * rh + 46, max = o.max, sx = v => L + (W - L - R) * v / max;
-  let g = svgT(20, 30, title, { s: 18, w: 800 }) + (o.legend || "");
-  for (let i = 0; i <= 4; i++) { const v = max * i / 4, x = sx(v); g += `<line x1="${x}" y1="${top - 6}" x2="${x}" y2="${H - 40}" stroke="${CH_GRID}"/>` + svgT(x, H - 20, o.tick(v), { s: 12, c: CH_SUB, a: "middle" }); }
-  rows.forEach((r, i) => {
-    const y = top + i * rh, lab = r.label.length > 40 ? r.label.slice(0, 39) + "…" : r.label;
-    g += svgT(L - 10, y + rh / 2 + 4, lab, { s: 13, a: "end" });
-    let x0 = L; const segs = r.segs || [{ v: r.value, c: CH_BLUE }];
-    segs.forEach((sg, k) => { if (sg.v <= 0) return; const w = Math.max(2, sx(sg.v) - L - (k < segs.length - 1 ? 2 : 0)); g += `<rect x="${x0}" y="${y + 7}" width="${w}" height="${rh - 14}" rx="4" fill="${sg.c}"/>`; x0 += w + 2; });
-    g += svgT(Math.max(x0, L) + 8, y + rh / 2 + 5, r.text, { s: 13, w: 800 });
-    g += `<rect class="hit" data-i="${i}" x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/>`;
-  });
-  if (o.pass != null) { const x = sx(o.pass); g += `<line x1="${x}" y1="${top - 10}" x2="${x}" y2="${H - 40}" stroke="${CH_INK}" stroke-width="2" stroke-dasharray="6 5"/>` + svgT(x + 6, top - 14, `pass mark ${o.pass}%`, { s: 12, c: CH_INK, w: 800 }); }
-  g += `<line x1="${L}" y1="${top - 6}" x2="${L}" y2="${H - 40}" stroke="${CH_AXIS}" stroke-width="1.5"/>`;
-  return { svg: `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" fill="#fff"/>${g}</svg>`, items: rows };
-}
-// line: pts [{x (number), y (0-100), tip, detail}], xTicks [{x, label}]
-function linePlot(title, pts, xTicks, o) {
-  const W = 1000, H = 440, L = 70, R = 40, top = 70, B = 60, xs = pts.map(p => p.x), x0 = Math.min(...xs), x1 = Math.max(...xs), span = x1 - x0 || 1;
-  const sx = x => pts.length === 1 ? (L + W - R) / 2 : L + 20 + (W - L - R - 40) * (x - x0) / span, sy = y => top + (H - top - B) * (1 - y / 100);
-  let g = svgT(20, 30, title, { s: 18, w: 800 });
-  for (let v = 0; v <= 100; v += 25) g += `<line x1="${L}" y1="${sy(v)}" x2="${W - R}" y2="${sy(v)}" stroke="${CH_GRID}"/>` + svgT(L - 10, sy(v) + 4, v + "%", { s: 12, c: CH_SUB, a: "end" });
-  g += `<line x1="${L}" y1="${sy(0)}" x2="${W - R}" y2="${sy(0)}" stroke="${CH_AXIS}" stroke-width="1.5"/>`;
-  const step = Math.max(1, Math.ceil(xTicks.length / 8));
-  xTicks.forEach((t, i) => { if (i % step === 0 || i === xTicks.length - 1) g += svgT(sx(t.x), H - B + 22, t.label, { s: 12, c: CH_SUB, a: "middle" }); });
-  const yp = sy(S1971_CONFIG.PASS_MARK);
-  g += `<line x1="${L}" y1="${yp}" x2="${W - R}" y2="${yp}" stroke="${CH_INK}" stroke-width="2" stroke-dasharray="6 5"/>` + svgT(W - R, yp - 8, `pass mark ${S1971_CONFIG.PASS_MARK}%`, { s: 12, w: 800, a: "end" });
-  if (pts.length > 1) g += `<polyline points="${pts.map(p => sx(p.x) + "," + sy(p.y)).join(" ")}" fill="none" stroke="${CH_BLUE}" stroke-width="2.5" stroke-linejoin="round"/>`;
-  pts.forEach((p, i) => { g += `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="6" fill="${CH_BLUE}" stroke="#fff" stroke-width="2"/>`;
-    if (o && o.labelEvery && (pts.length <= 12 || i === pts.length - 1)) g += svgT(sx(p.x), sy(p.y) - 12, Math.round(p.y) + "%", { s: 12, w: 800, a: "middle" });
-    g += `<circle class="hit" data-i="${i}" cx="${sx(p.x)}" cy="${sy(p.y)}" r="16" fill="transparent"/>`; });
-  return { svg: `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" fill="#fff"/>${g}</svg>`, items: pts };
-}
 function detailModal(title, sub, head, rows) {
   const m = S1971.modal(`<h3>${esc(title)}</h3><p class="muted">${esc(sub)}</p><div class="table-wrap" style="max-height:55vh"><table><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div><div class="row end" style="margin-top:12px"><button class="btn" id="close-ch">Close</button></div>`);
   m.querySelector(".modal").style.width = "min(760px,100%)";
@@ -530,55 +496,109 @@ function detailModal(title, sub, head, rows) {
 const pctCell = p => `<span class="score ${p >= S1971_CONFIG.PASS_MARK ? "hi" : p >= 50 ? "mid" : "lo"}">${Math.round(p)}%</span>`;
 const stuRows = xs => xs.sort((a, b) => b.avg - a.avg).map(x => [`<b>${esc(x.name)}</b>`, esc(x.id), esc(x.grade + " · " + x.section), x.tries.length, pctCell(x.avg)]);
 const STU_HEAD = ["Student", "School ID", "Class", "Tries", "Average"];
-function weekStart(d) { const t = new Date(d); t.setHours(0, 0, 0, 0); t.setDate(t.getDate() - ((t.getDay() + 6) % 7)); return t; }
-const dShort = d => d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const CH_AMBER = "#e08a00", CH_TRACK = "#eef0f7";
+function labParts(id) { for (const l of window.S1971_LABS) { const i = l.levels.findIndex(lv => lv.id === id); if (i >= 0) return { title: l.title, lv: i + 1 }; } return { title: id, lv: 0 }; }
+function wrap2(t, n) { if (t.length <= n) return [t]; const w = t.split(" "); let a = ""; while (w.length && (a + " " + w[0]).trim().length <= n) a = (a + " " + w.shift()).trim(); let b = w.join(" "); if (!a) { a = t.slice(0, n); b = t.slice(n); } if (b.length > n) b = b.slice(0, n - 1) + "…"; return [a, b]; }
+const svgWrap = (W, H, g) => `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" fill="#fff"/>${g}</svg>`;
+const pill = (x, y, txt, bg, fg, w) => `<rect x="${x}" y="${y}" width="${w}" height="24" rx="12" fill="${bg}"/>` + svgT(x + w / 2, y + 16.5, txt, { s: 12, w: 800, c: fg, a: "middle" });
+function stuStatus(av) { return av >= 85 ? ["⭐ Excellent", "#e6f7e9", "#067a19"] : av >= S1971_CONFIG.PASS_MARK ? ["✔ Passing", "#e6f7e9", "#067a19"] : av >= 60 ? ["⚠ Close", "#fff4dc", "#9a6200"] : ["✖ Needs help", "#fdeaea", "#b42324"]; }
+const triesOf = (rs, k) => rs.filter(r => stuKey(r) === k).sort((a, b) => new Date(a.completed_at) - new Date(b.completed_at));
+function studentDetail(k, list, onlyLab) {
+  const rs = triesOf(list, k).filter(r => !onlyLab || r.lab_id === onlyLab); if (!rs.length) return;
+  const r0 = rs[0], av = mean(studentLab(rs).map(x => x.avg));
+  detailModal(`${r0.full_name}${onlyLab ? " · " + labTitle(onlyLab) : ""}`, `Grade ${r0.grade} · Section ${r0.section} · ${rs.length} tries · average ${Math.round(av)}%`,
+    ["Lab", "Try", "Score", "Time", "Finished"], rs.map((r, i) => [esc(labTitle(r.lab_id)), rs.slice(0, i + 1).filter(x => x.lab_id === r.lab_id).length, pctCell(pct(r)), tTxt(r), fmtDate(r.completed_at)]));
+}
 function buildChart(list) {
-  const PM = S1971_CONFIG.PASS_MARK, sl = studentLab(list);
-  if (CH_CUR === "avg" || CH_CUR === "pf") {
-    const rows = [...groupBy(sl, x => x.lab).entries()].sort((a, b) => labOrder(a[0]) - labOrder(b[0])).map(([lab, xs]) => {
-      const pass = xs.filter(x => x.avg >= PM).length, av = mean(xs.map(x => x.avg));
-      return CH_CUR === "avg" ? { label: labShort(lab), value: av, text: Math.round(av) + "%", tip: `<b>${esc(labTitle(lab))}</b><br>Class average: ${Math.round(av)}%<br>${xs.length} students`, detail: () => detailModal(labTitle(lab), `Class average ${Math.round(av)}% · ${xs.length} students`, STU_HEAD, stuRows(xs)) }
-        : { label: labShort(lab), value: xs.length, segs: [{ v: pass, c: CH_GOOD }, { v: xs.length - pass, c: CH_BAD }], text: `✅ ${pass}  ❌ ${xs.length - pass}`, tip: `<b>${esc(labTitle(lab))}</b><br>✅ Passed: ${pass}<br>❌ Not passed: ${xs.length - pass}`, detail: () => detailModal(labTitle(lab), `✅ ${pass} passed · ❌ ${xs.length - pass} not passed`, STU_HEAD.concat("Result"), stuRows(xs).map((r, i, a) => r.concat(xs[i].avg >= PM ? "✅ Passed" : "❌ Not passed"))) };
+  const PM = S1971_CONFIG.PASS_MARK, sl = studentLab(list), items = [];
+  const byLab = [...groupBy(sl, x => x.lab).entries()].sort((a, b) => labOrder(a[0]) - labOrder(b[0]));
+  if (CH_CUR === "rings") {
+    // ---- one ring card per lab: ring = share passed, centre = class average ----
+    const W = 1000, cols = 4, gap = 16, cw = (W - 40 - gap * (cols - 1)) / cols, chh = 236, top = 74;
+    const H = top + Math.ceil(byLab.length / cols) * (chh + gap) + 6;
+    let g = svgT(20, 30, "Lab score rings", { s: 18, w: 800 }) + svgT(20, 52, `Ring = students who passed (${PM}%+) · big number = class average`, { s: 13, w: 500, c: CH_SUB });
+    byLab.forEach(([lab, xs], i) => {
+      const x = 20 + (i % cols) * (cw + gap), y = top + Math.floor(i / cols) * (chh + gap), cx = x + cw / 2, cy = y + 66, R = 46, C = 2 * Math.PI * R;
+      const pass = xs.filter(v => v.avg >= PM).length, n = xs.length, av = mean(xs.map(v => v.avg)), ok = av >= PM, f = n ? pass / n : 0, lp = labParts(lab), t = wrap2(lp.title, 24);
+      g += `<rect x="${x}" y="${y}" width="${cw}" height="${chh}" rx="14" fill="#fff" stroke="#e3e5f0" stroke-width="1.5"/>`;
+      g += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${CH_TRACK}" stroke-width="12"/>`;
+      if (f > 0) g += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${ok ? CH_GOOD : CH_AMBER}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${Math.max(0.01, C * f - (f < 1 ? 0 : 0))} ${C}" transform="rotate(-90 ${cx} ${cy})"/>`;
+      g += svgT(cx, cy + 7, Math.round(av) + "%", { s: 22, w: 800, a: "middle" }) + svgT(cx, cy + 24, "average", { s: 11, w: 500, c: CH_SUB, a: "middle" });
+      t.forEach((ln, k) => g += svgT(cx, y + 142 + k * 17, ln, { s: 14, w: 800, a: "middle" }));
+      const yb = y + 142 + t.length * 17;
+      g += svgT(cx, yb + 2, `Level ${lp.lv} · ${pass} of ${n} passed`, { s: 12, w: 500, c: CH_SUB, a: "middle" });
+      g += ok ? pill(cx - 52, yb + 12, "✔ On track", "#e6f7e9", "#067a19", 104) : pill(cx - 62, yb + 12, "⚠ Needs review", "#fff4dc", "#9a6200", 124);
+      g += `<rect class="hit" data-i="${items.length}" x="${x}" y="${y}" width="${cw}" height="${chh}" rx="14" fill="transparent"/>`;
+      items.push({ tip: `<b>${esc(labTitle(lab))}</b><br>Class average: ${Math.round(av)}%<br>✅ ${pass} passed · ❌ ${n - pass} not yet`,
+        detail: () => detailModal(labTitle(lab), `Class average ${Math.round(av)}% · ✅ ${pass} passed · ❌ ${n - pass} not yet`, STU_HEAD.concat("Result"),
+          xs.slice().sort((a, b) => a.avg - b.avg).map(v => [`<b>${esc(v.name)}</b>`, esc(v.id), esc(v.grade + " · " + v.section), v.tries.length, pctCell(v.avg), v.avg >= PM ? "✅ Passed" : "❌ Not yet"])) });
     });
-    if (CH_CUR === "avg") return hbars("Class average score per lab", rows, { max: 100, tick: v => v + "%", pass: PM });
-    const mx = Math.max(4, Math.ceil(Math.max(...rows.map(r => r.value)) / 4) * 4);
-    const legend = `<rect x="560" y="18" width="14" height="14" rx="3" fill="${CH_GOOD}"/>${svgT(580, 30, "✅ Passed", { s: 13 })}<rect x="680" y="18" width="14" height="14" rx="3" fill="${CH_BAD}"/>${svgT(700, 30, "❌ Not passed", { s: 13 })}`;
-    return hbars("Students who passed vs not passed (average of tries)", rows, { max: mx, tick: v => v, legend });
+    return { svg: svgWrap(W, H, g), items };
   }
-  if (CH_CUR === "cls") {
-    const rows = [...groupBy(sl, x => (x.grade || "?") + "|" + (x.section || "?")).entries()].sort((a, b) => (gradeNum(a[0].split("|")[0]) - gradeNum(b[0].split("|")[0])) || a[0].localeCompare(b[0])).map(([k, xs]) => {
-      const [gr, se] = k.split("|"), av = mean(xs.map(x => x.avg)), n = new Set(xs.map(x => x.id)).size;
-      return { label: `Grade ${gr} · Section ${se}`, value: av, text: Math.round(av) + "%", tip: `<b>Grade ${esc(gr)} · Section ${esc(se)}</b><br>Average: ${Math.round(av)}%<br>${n} students`, detail: () => detailModal(`Grade ${gr} · Section ${se}`, `Average ${Math.round(av)}% · ${n} students`, ["Student", "School ID", "Lab", "Tries", "Average"], xs.sort((a, b) => b.avg - a.avg).map(x => [`<b>${esc(x.name)}</b>`, esc(x.id), esc(labTitle(x.lab)), x.tries.length, pctCell(x.avg)])) };
+  if (CH_CUR === "rank") {
+    // ---- students ranked by average, with bar, labs done, time, trend and status ----
+    let st = [...groupBy(list, stuKey).entries()].map(([k, rs]) => {
+      const labs = studentLab(rs), tm = rs.reduce((a, r) => a + ((r.details && +r.details.time_s) || 0), 0);
+      return { k, name: rs[0].full_name, cls: `${rs[0].grade || "?"}-${rs[0].section || "?"}`, av: mean(labs.map(x => x.avg)), labs: labs.length, time: tm, tries: triesOf(rs, k).map(pct) };
     });
-    return hbars("Average score by grade and section", rows, { max: 100, tick: v => v + "%", pass: PM });
-  }
-  if (CH_CUR === "time") {
-    const rows = [...groupBy(list.filter(r => r.details && r.details.time_s), r => r.lab_id).entries()].sort((a, b) => labOrder(a[0]) - labOrder(b[0])).map(([lab, rs]) => {
-      const av = mean(rs.map(r => r.details.time_s)), per = studentLab(rs).map(x => Object.assign(x, { t: mean(rs.filter(r => stuKey(r) === (x.id || x.name)).map(r => r.details.time_s)) }));
-      return { label: labShort(lab), value: av / 60, text: mmss(av), tip: `<b>${esc(labTitle(lab))}</b><br>Average time: ${mmss(av)}<br>${rs.length} tries`, detail: () => detailModal(labTitle(lab), `Average time ${mmss(av)} · ${rs.length} tries`, ["Student", "School ID", "Class", "Tries", "Average time"], per.sort((a, b) => b.t - a.t).map(x => [`<b>${esc(x.name)}</b>`, esc(x.id), esc(x.grade + " · " + x.section), x.tries.length, mmss(x.t)])) };
+    const so = cv("c-sort");
+    st.sort(so === "low" ? (a, b) => a.av - b.av : so === "name" ? (a, b) => a.name.localeCompare(b.name) : so === "labs" ? (a, b) => b.labs - a.labs || b.av - a.av : so === "time" ? (a, b) => b.time - a.time : (a, b) => b.av - a.av);
+    const W = 1060, top = 92, rh = 46, H = top + st.length * rh + 14, BX = 330, BW = 230;
+    let g = svgT(20, 30, "Student ranking", { s: 18, w: 800 }) + svgT(20, 52, `Average of all labs · black line = ${PM}% pass mark`, { s: 13, w: 500, c: CH_SUB });
+    [["#", 20], ["Student", 50], ["Average score", BX], ["Labs", 640], ["Time spent", 700], ["Trend", 800], ["Status", 912]].forEach(([h, x]) => g += svgT(x, top - 14, h, { s: 12, c: CH_SUB }));
+    g += `<line x1="20" y1="${top - 6}" x2="${W - 20}" y2="${top - 6}" stroke="${CH_GRID}"/>`;
+    st.forEach((v, i) => {
+      const y = top + i * rh, my = y + rh / 2, col = v.av >= PM ? CH_GOOD : v.av >= 60 ? "#e0a100" : CH_BAD, [stt, bg, fg] = stuStatus(v.av);
+      if (i % 2) g += `<rect x="12" y="${y}" width="${W - 24}" height="${rh}" fill="#fafbfe"/>`;
+      g += svgT(20, my + 5, i + 1, { s: 13, c: "#94a3b8" });
+      g += svgT(50, my + 5, v.name.length > 26 ? v.name.slice(0, 25) + "…" : v.name, { s: 14, w: 800 }) + svgT(250, my + 5, v.cls, { s: 12, w: 600, c: CH_SUB });
+      g += `<rect x="${BX}" y="${my - 6}" width="${BW}" height="12" rx="6" fill="${CH_TRACK}"/><rect x="${BX}" y="${my - 6}" width="${Math.max(6, BW * v.av / 100)}" height="12" rx="6" fill="${col}"/>`;
+      g += `<line x1="${BX + BW * PM / 100}" y1="${my - 11}" x2="${BX + BW * PM / 100}" y2="${my + 11}" stroke="${CH_INK}" stroke-width="2"/>`;
+      g += svgT(BX + BW + 12, my + 5, Math.round(v.av) + "%", { s: 14, w: 800 });
+      g += svgT(640, my + 5, v.labs, { s: 13 }) + svgT(700, my + 5, v.time ? mmss(v.time) : "—", { s: 13 });
+      const n = v.tries.length, dx = n > 1 ? Math.min(14, 84 / (n - 1)) : 0, py = t => my + 13 - t * 0.26;
+      if (n > 1) g += `<polyline points="${v.tries.map((t, j) => (800 + j * dx) + "," + py(t)).join(" ")}" fill="none" stroke="${CH_BLUE}" stroke-width="2" stroke-linejoin="round"/>`;
+      g += `<circle cx="${800 + (n - 1) * dx}" cy="${py(v.tries[n - 1])}" r="3.5" fill="${CH_BLUE}"/>`;
+      g += pill(912, my - 12, stt, bg, fg, 116);
+      g += `<rect class="hit" data-i="${items.length}" x="12" y="${y}" width="${W - 24}" height="${rh}" fill="transparent"/>`;
+      items.push({ tip: `<b>${esc(v.name)}</b> (${esc(v.cls)})<br>Average: ${Math.round(v.av)}% · ${v.labs} labs · ${n} tries<br>Time spent: ${v.time ? mmss(v.time) : "—"}`, detail: () => studentDetail(v.k, list) });
     });
-    const mx = Math.max(4, Math.ceil(Math.max(0, ...rows.map(r => r.value)) / 4) * 4);
-    return hbars("Average time spent per lab (minutes)", rows, { max: mx, tick: v => mmss(v * 60) });
+    return { svg: svgWrap(W, H, g), items };
   }
-  if (CH_CUR === "week") {
-    const wk = [...groupBy(list, r => weekStart(r.completed_at).getTime()).entries()].sort((a, b) => a[0] - b[0]);
-    const pts = wk.map(([t, rs]) => { const av = mean(rs.map(pct)), d = new Date(+t); return { x: +t, y: av, tip: `<b>Week of ${dShort(d)}</b><br>Average: ${Math.round(av)}%<br>${rs.length} tries`, detail: () => detailModal(`Week of ${dShort(d)}`, `Average ${Math.round(av)}% · ${rs.length} tries`, ["Student", "Class", "Lab", "Score", "Finished"], rs.sort((a, b) => new Date(a.completed_at) - new Date(b.completed_at)).map(r => [`<b>${esc(r.full_name)}</b>`, esc(r.grade + " · " + r.section), esc(labTitle(r.lab_id)), pctCell(pct(r)), fmtDate(r.completed_at)])) }; });
-    return linePlot("Class average week by week", pts, pts.map(p => ({ x: p.x, label: "w/c " + dShort(new Date(p.x)) })), { labelEvery: true });
-  }
-  // student progress
-  const sel = document.getElementById("c-student"), studs = [...groupBy(list, stuKey).entries()].map(([k, rs]) => ({ k, name: rs[0].full_name, cls: rs[0].grade + "-" + rs[0].section })).sort((a, b) => a.name.localeCompare(b.name));
-  const cur = sel.value; sel.innerHTML = studs.map(s => `<option value="${esc(s.k)}">${esc(s.name)} (${esc(s.cls)})</option>`).join(""); if (studs.some(s => s.k === cur)) sel.value = cur;
-  if (!studs.length) return null;
-  const rs = list.filter(r => stuKey(r) === sel.value).sort((a, b) => new Date(a.completed_at) - new Date(b.completed_at)), name = rs[0].full_name;
-  const pts = rs.map((r, i) => ({ x: new Date(r.completed_at).getTime(), y: pct(r), tip: `<b>${esc(labTitle(r.lab_id))}</b><br>Try ${i + 1}: ${pct(r)}% · ⏱ ${tTxt(r)}<br>${fmtDate(r.completed_at)}`, detail: () => showDetails(r) }));
-  return linePlot(`Progress — ${name}`, pts, pts.map(p => ({ x: p.x, label: dShort(new Date(p.x)) })), { labelEvery: true });
+  // ---- score spread: one row per lab, one dot per student ----
+  const W = 1000, L = 330, R = 80, top = 76, rh = 48, H = top + byLab.length * rh + 40, sx = v => L + (W - L - R) * v / 100;
+  let g = svgT(20, 30, "Score spread", { s: 18, w: 800 }) + svgT(20, 52, `One dot per student (average of tries) · right of the black line = passed`, { s: 13, w: 500, c: CH_SUB });
+  g += `<circle cx="${W - 250}" cy="26" r="6" fill="${CH_GOOD}"/>` + svgT(W - 238, 30, "Passed", { s: 12 }) + `<circle cx="${W - 170}" cy="26" r="6" fill="${CH_BAD}"/>` + svgT(W - 158, 30, "Not yet", { s: 12 }) + svgT(W - 20, 30, "Average", { s: 12, c: CH_SUB, a: "end" });
+  for (let v = 0; v <= 100; v += 25) g += `<line x1="${sx(v)}" y1="${top - 4}" x2="${sx(v)}" y2="${H - 36}" stroke="${CH_GRID}"/>` + svgT(sx(v), H - 16, v + "%", { s: 12, c: CH_SUB, a: "middle" });
+  byLab.forEach(([lab, xs], i) => {
+    const y = top + i * rh, my = y + rh / 2, lp = labParts(lab), av = mean(xs.map(v => v.avg)), ttl = lp.title.length > 38 ? lp.title.slice(0, 37) + "…" : lp.title;
+    g += `<line x1="20" y1="${y + rh}" x2="${W - 20}" y2="${y + rh}" stroke="#f1f2f7"/>`;
+    g += svgT(20, my + 1, ttl, { s: 14, w: 800 }) + svgT(20, my + 17, `Level ${lp.lv} · ${xs.length} students`, { s: 11, w: 500, c: CH_SUB });
+    g += svgT(W - 20, my + 6, Math.round(av) + "%", { s: 15, w: 800, a: "end" });
+    g += `<rect class="hit" data-i="${items.length}" x="12" y="${y}" width="${L - 20}" height="${rh}" fill="transparent"/>`;
+    items.push({ tip: `<b>${esc(labTitle(lab))}</b><br>Class average: ${Math.round(av)}% · ${xs.length} students`,
+      detail: () => detailModal(labTitle(lab), `Class average ${Math.round(av)}% · ${xs.length} students`, STU_HEAD.concat("Result"),
+        xs.slice().sort((a, b) => a.avg - b.avg).map(v => [`<b>${esc(v.name)}</b>`, esc(v.id), esc(v.grade + " · " + v.section), v.tries.length, pctCell(v.avg), v.avg >= PM ? "✅ Passed" : "❌ Not yet"])) });
+    // spread dots that sit close together up and down so each one can be seen
+    const used = [];
+    xs.slice().sort((a, b) => a.avg - b.avg).forEach(v => {
+      const x = sx(v.avg); let k = 0; while (used.some(u => Math.abs(u.x - x) < 11 && u.k === k) && k < 4) k++; used.push({ x, k });
+      const dy = [0, -10, 10, -19, 19][k];
+      g += `<circle cx="${x}" cy="${my + dy}" r="6.5" fill="${v.avg >= PM ? CH_GOOD : CH_BAD}" stroke="#fff" stroke-width="2"/>`;
+      g += `<circle class="hit" data-i="${items.length}" cx="${x}" cy="${my + dy}" r="10" fill="transparent"/>`;
+      items.push({ tip: `<b>${esc(v.name)}</b> (${esc(v.grade + "-" + v.section)})<br>${esc(labTitle(lab))}: ${Math.round(v.avg)}% · ${v.tries.length} ${v.tries.length > 1 ? "tries" : "try"}`, detail: () => studentDetail(v.id || v.name, list, lab) });
+    });
+  });
+  const xp = sx(PM);
+  g += `<line x1="${xp}" y1="${top - 10}" x2="${xp}" y2="${H - 36}" stroke="${CH_INK}" stroke-width="2"/>` + svgT(xp + 6, top - 12, `pass mark ${PM}%`, { s: 12, w: 800 });
+  return { svg: svgWrap(W, H, g), items };
 }
 function renderCharts() {
   const pick = document.getElementById("ch-pick");
   pick.innerHTML = CHARTS.map(c => `<button type="button" class="tab ${c.k === CH_CUR ? "active" : ""}" data-ch="${c.k}">${c.t}</button>`).join("");
   pick.querySelectorAll("button").forEach(b => b.onclick = () => { CH_CUR = b.dataset.ch; renderCharts(); });
-  document.getElementById("c-student").classList.toggle("hidden", CH_CUR !== "prog");
-  document.getElementById("ch-note").textContent = CH_CUR === "prog" ? "← pick a student" : "";
+  document.getElementById("c-sort").classList.toggle("hidden", CH_CUR !== "rank");
+  document.getElementById("ch-note").textContent = { rings: "Click a card to see who has not passed yet.", rank: "Click a student to see all their tries.", spread: "Point at a dot to see the student; click for details." }[CH_CUR];
   const box = document.getElementById("ch-box"), list = chartResults();
   const ch = list.length ? buildChart(list) : null; CH_LAST = ch;
   if (!ch || !ch.items.length) { box.innerHTML = `<div class="empty" style="padding:40px;text-align:center">${RESULTS.length ? "No results match these filters." : "No results yet. Charts appear when students finish a lab."}</div>`; return; }
